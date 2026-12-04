@@ -1,0 +1,541 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="3686" viewBox="0 0 850 3686">
+<title>Driver routes, phone: transfer an owner or a foreman, reopen, finish a bound decision</title>
+<rect x="0" y="0" width="850" height="3686" fill="#ffffff"/>
+<text x="20" y="28" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#222222">Driver routes, phone: transfer an owner or a foreman, reopen, finish a bound decision</text>
+<text x="20" y="50" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a task owner, 390 x 844</text>
+<g transform="translate(20 60)">
+<clipPath id="clip1"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<g clip-path="url(#clip1)">
+<rect x="16" y="30" width="358" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
+<text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Tenant downloads invoices</text>
+<text x="16" y="96" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#777777" text-anchor="start">TASK</text>
+<rect x="48.4" y="82" width="40.64" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="68.72" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Open</text>
+<rect x="95.04" y="82" width="108.4" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="149.24" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">No movement 3 h</text>
+<text x="16" y="128" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Add CSV endpoint</text>
+<text x="16" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">0 of 1 implemented, blocks 1, review: merged</text>
+<rect x="16" y="160" width="358" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<rect x="283.76" y="162" width="82.24" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="324.88" y="188.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer</text>
+<text x="28" y="189" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Owner: agent-7</text>
+<rect x="16" y="216" width="242.72" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="28" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">My week via Billing export</text>
+<line x1="214.72" y1="222" x2="214.72" y2="254" stroke="#555555" stroke-width="1"/>
+<text x="236.72" y="243" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">x</text>
+<rect x="266.72" y="216" width="44" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="278.72" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">+1</text>
+<rect x="16" y="268" width="57.6" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="44.8" y="294.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ Add</text>
+<text x="16" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Definition of done: the export answers CSV for</text>
+<text x="16" y="351" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">one month, and a test reads it.</text>
+<rect x="16" y="364" width="83.5" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="57.75" y="390.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Done, met</text>
+<rect x="107.5" y="364" width="83.5" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="149.25" y="390.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Blocked</text>
+<rect x="199" y="364" width="83.5" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="240.75" y="390.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Drop</text>
+<rect x="290.5" y="364" width="83.5" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="332.25" y="390.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Ask</text>
+<rect x="16" y="416" width="119.333" height="44" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="75.6667" y="443" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Timeline</text>
+<rect x="135.333" y="416" width="119.333" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="443" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Refs 4</text>
+<rect x="254.667" y="416" width="119.333" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="314.333" y="443" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Questions</text>
+<rect x="16" y="468" width="358" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="488" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 14:02  agent-7</text>
+<rect x="311.04" y="476" width="52.96" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="337.52" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Choice</text>
+<text x="26" y="514" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Streams rows; a month fits in memory today.</text>
+<rect x="16" y="534" width="358" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="554" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 11:40  foreman-2</text>
+<rect x="286.4" y="542" width="77.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="325.2" y="556" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Supervisor</text>
+<text x="26" y="580" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Keep the column order of the invoice page.</text>
+<rect x="16" y="600" width="358" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="620" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 09:15  agent-7</text>
+<rect x="286.4" y="608" width="77.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="325.2" y="622" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Transition</text>
+<text x="26" y="646" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Blocked, then open again: token renewed.</text>
+</g>
+<rect x="0" y="788" width="390" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="4" y="794" width="122" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
+<text x="65" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<rect x="134" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="195" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<rect x="264" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="325" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
+<rect x="0" y="0" width="390" height="552" fill="#000000" fill-opacity="0.35"/>
+<rect x="0" y="552" width="390" height="292" rx="12" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="16" y="582" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Transfer the owner of Add CSV endpoint</text>
+<rect x="16" y="598" width="358" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="626.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">agent-7, current owner</text>
+<rect x="16" y="654" width="358" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="682.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">agent-9</text>
+<rect x="16" y="710" width="358" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="738.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">ana</text>
+<rect x="16" y="766" width="358" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="794.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Cancel</text>
+<rect x="155" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
+</g>
+<text x="450" y="50" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a task owner, 360 x 800</text>
+<g transform="translate(450 60)">
+<clipPath id="clip2"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<g clip-path="url(#clip2)">
+<rect x="16" y="30" width="328" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
+<text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Tenant downloads invoices</text>
+<text x="16" y="96" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#777777" text-anchor="start">TASK</text>
+<rect x="48.4" y="82" width="40.64" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="68.72" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Open</text>
+<rect x="95.04" y="82" width="108.4" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="149.24" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">No movement 3 h</text>
+<text x="16" y="128" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Add CSV endpoint</text>
+<text x="16" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">0 of 1 implemented, blocks 1, review: merged</text>
+<rect x="16" y="160" width="328" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<rect x="253.76" y="162" width="82.24" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="294.88" y="188.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer</text>
+<text x="28" y="189" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Owner: agent-7</text>
+<rect x="16" y="216" width="242.72" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="28" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">My week via Billing export</text>
+<line x1="214.72" y1="222" x2="214.72" y2="254" stroke="#555555" stroke-width="1"/>
+<text x="236.72" y="243" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">x</text>
+<rect x="266.72" y="216" width="44" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="278.72" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">+1</text>
+<rect x="16" y="268" width="57.6" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="44.8" y="294.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ Add</text>
+<text x="16" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Definition of done: the export answers CSV for</text>
+<text x="16" y="351" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">one month, and a test reads it.</text>
+<rect x="16" y="364" width="76" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="54" y="390.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Done, met</text>
+<rect x="100" y="364" width="76" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="138" y="390.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Blocked</text>
+<rect x="184" y="364" width="76" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="222" y="390.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Drop</text>
+<rect x="268" y="364" width="76" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="306" y="390.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Ask</text>
+<rect x="16" y="416" width="109.333" height="44" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="70.6667" y="443" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Timeline</text>
+<rect x="125.333" y="416" width="109.333" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="443" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Refs 4</text>
+<rect x="234.667" y="416" width="109.333" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="289.333" y="443" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Questions</text>
+<rect x="16" y="468" width="328" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="488" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 14:02  agent-7</text>
+<rect x="281.04" y="476" width="52.96" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="307.52" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Choice</text>
+<text x="26" y="514" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Streams rows; a month fits in memory today.</text>
+<rect x="16" y="534" width="328" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="554" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 11:40  foreman-2</text>
+<rect x="256.4" y="542" width="77.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="295.2" y="556" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Supervisor</text>
+<text x="26" y="580" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Keep the column order of the invoice page.</text>
+<rect x="16" y="600" width="328" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="620" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 09:15  agent-7</text>
+<rect x="256.4" y="608" width="77.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="295.2" y="622" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Transition</text>
+<text x="26" y="646" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Blocked, then open again: token renewed.</text>
+</g>
+<rect x="0" y="744" width="360" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="4" y="750" width="112" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
+<text x="60" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<rect x="124" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="180" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<rect x="244" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="300" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
+<rect x="0" y="0" width="360" height="508" fill="#000000" fill-opacity="0.35"/>
+<rect x="0" y="508" width="360" height="292" rx="12" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="16" y="538" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Transfer the owner of Add CSV endpoint</text>
+<rect x="16" y="554" width="328" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="582.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">agent-7, current owner</text>
+<rect x="16" y="610" width="328" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="638.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">agent-9</text>
+<rect x="16" y="666" width="328" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="694.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">ana</text>
+<rect x="16" y="722" width="328" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="750.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Cancel</text>
+<rect x="140" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<rect x="0" y="0" width="360" height="800" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
+</g>
+<text x="20" y="944" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a story foreman, 390 x 844</text>
+<g transform="translate(20 954)">
+<clipPath id="clip3"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<g clip-path="url(#clip3)">
+<rect x="16" y="30" width="358" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
+<text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Billing export</text>
+<text x="16" y="96" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#777777" text-anchor="start">STORY</text>
+<rect x="54" y="82" width="40.64" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="74.32" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Open</text>
+<rect x="100.64" y="82" width="145.36" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="173.32" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Waiting on answer 2 h</text>
+<text x="16" y="128" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Tenant downloads invoices</text>
+<text x="16" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">0 of 1 implemented, review: merged</text>
+<rect x="16" y="160" width="358" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<rect x="283.76" y="162" width="82.24" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="324.88" y="188.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer</text>
+<text x="28" y="189" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Foreman: foreman-2</text>
+<rect x="16" y="216" width="242.72" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="28" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">My week via Billing export</text>
+<line x1="214.72" y1="222" x2="214.72" y2="254" stroke="#555555" stroke-width="1"/>
+<text x="236.72" y="243" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">x</text>
+<rect x="266.72" y="216" width="44" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="278.72" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">+1</text>
+<rect x="16" y="268" width="57.6" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="44.8" y="294.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ Add</text>
+<text x="16" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Outcome: a tenant downloads its invoices.</text>
+<rect x="16" y="345" width="83.5" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="57.75" y="371.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Done, met</text>
+<rect x="107.5" y="345" width="83.5" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="149.25" y="371.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Blocked</text>
+<rect x="199" y="345" width="83.5" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="240.75" y="371.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Drop</text>
+<rect x="290.5" y="345" width="83.5" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="332.25" y="371.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Ask</text>
+<rect x="16" y="397" width="89.5" height="44" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="60.75" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Tasks 5</text>
+<rect x="105.5" y="397" width="89.5" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="150.25" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Timeline</text>
+<rect x="195" y="397" width="89.5" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="239.75" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Refs 2</text>
+<rect x="284.5" y="397" width="89.5" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="329.25" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Questions</text>
+<rect x="16" y="449" width="358" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="362" y="484" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="286.88" y="463" width="59.12" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="316.44" y="477" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Stalled</text>
+<text x="28" y="473" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Add CSV endpoint</text>
+<text x="28" y="493" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-7</text>
+<rect x="16" y="509" width="358" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="362" y="544" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="305.36" y="523" width="40.64" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="325.68" y="537" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Open</text>
+<text x="28" y="533" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Write export test</text>
+<text x="28" y="553" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-8</text>
+<rect x="16" y="569" width="358" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="362" y="604" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="311.52" y="583" width="34.48" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="328.76" y="597" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
+<text x="28" y="593" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Add download button</text>
+<text x="28" y="613" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-7</text>
+<rect x="16" y="629" width="358" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="362" y="664" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="311.52" y="643" width="34.48" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="328.76" y="657" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
+<text x="28" y="653" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Name the file</text>
+<text x="28" y="673" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-8</text>
+<rect x="16" y="689" width="358" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="362" y="724" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="311.52" y="703" width="34.48" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="328.76" y="717" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
+<text x="28" y="713" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Log the export</text>
+<text x="28" y="733" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-7</text>
+</g>
+<rect x="0" y="788" width="390" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="4" y="794" width="122" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
+<text x="65" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<rect x="134" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="195" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<rect x="264" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="325" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
+<rect x="0" y="0" width="390" height="608" fill="#000000" fill-opacity="0.35"/>
+<rect x="0" y="608" width="390" height="236" rx="12" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="16" y="638" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Transfer the foreman of Tenant downloads i...</text>
+<rect x="16" y="654" width="358" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="682.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">foreman-2, current foreman</text>
+<rect x="16" y="710" width="358" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="738.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">foreman-4</text>
+<rect x="16" y="766" width="358" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="794.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Cancel</text>
+<rect x="155" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
+</g>
+<text x="450" y="944" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a story foreman, 360 x 800 (scrolls)</text>
+<g transform="translate(450 954)">
+<clipPath id="clip4"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<g clip-path="url(#clip4)">
+<rect x="16" y="30" width="328" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
+<text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Billing export</text>
+<text x="16" y="96" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#777777" text-anchor="start">STORY</text>
+<rect x="54" y="82" width="40.64" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="74.32" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Open</text>
+<rect x="100.64" y="82" width="145.36" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="173.32" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Waiting on answer 2 h</text>
+<text x="16" y="128" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Tenant downloads invoices</text>
+<text x="16" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">0 of 1 implemented, review: merged</text>
+<rect x="16" y="160" width="328" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<rect x="253.76" y="162" width="82.24" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="294.88" y="188.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer</text>
+<text x="28" y="189" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Foreman: foreman-2</text>
+<rect x="16" y="216" width="242.72" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="28" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">My week via Billing export</text>
+<line x1="214.72" y1="222" x2="214.72" y2="254" stroke="#555555" stroke-width="1"/>
+<text x="236.72" y="243" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">x</text>
+<rect x="266.72" y="216" width="44" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="278.72" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">+1</text>
+<rect x="16" y="268" width="57.6" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="44.8" y="294.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ Add</text>
+<text x="16" y="332" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Outcome: a tenant downloads its invoices.</text>
+<rect x="16" y="345" width="76" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="54" y="371.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Done, met</text>
+<rect x="100" y="345" width="76" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="138" y="371.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Blocked</text>
+<rect x="184" y="345" width="76" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="222" y="371.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Drop</text>
+<rect x="268" y="345" width="76" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="306" y="371.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Ask</text>
+<rect x="16" y="397" width="82" height="44" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="57" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Tasks 5</text>
+<rect x="98" y="397" width="82" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="139" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Timeline</text>
+<rect x="180" y="397" width="82" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="221" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Refs 2</text>
+<rect x="262" y="397" width="82" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="303" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Questions</text>
+<rect x="16" y="449" width="328" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="332" y="484" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="256.88" y="463" width="59.12" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="286.44" y="477" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Stalled</text>
+<text x="28" y="473" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Add CSV endpoint</text>
+<text x="28" y="493" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-7</text>
+<rect x="16" y="509" width="328" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="332" y="544" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="275.36" y="523" width="40.64" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="295.68" y="537" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Open</text>
+<text x="28" y="533" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Write export test</text>
+<text x="28" y="553" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-8</text>
+<rect x="16" y="569" width="328" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="332" y="604" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="281.52" y="583" width="34.48" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="298.76" y="597" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
+<text x="28" y="593" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Add download button</text>
+<text x="28" y="613" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-7</text>
+<rect x="16" y="629" width="328" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="332" y="664" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="281.52" y="643" width="34.48" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="298.76" y="657" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
+<text x="28" y="653" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Name the file</text>
+<text x="28" y="673" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-8</text>
+<rect x="16" y="689" width="328" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="332" y="724" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="281.52" y="703" width="34.48" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="298.76" y="717" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
+<text x="28" y="713" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Log the export</text>
+<text x="28" y="733" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-7</text>
+</g>
+<rect x="0" y="744" width="360" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="4" y="750" width="112" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
+<text x="60" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<rect x="124" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="180" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<rect x="244" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="300" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
+<rect x="0" y="0" width="360" height="564" fill="#000000" fill-opacity="0.35"/>
+<rect x="0" y="564" width="360" height="236" rx="12" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="16" y="594" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Transfer the foreman of Tenant downloa...</text>
+<rect x="16" y="610" width="328" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="638.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">foreman-2, current foreman</text>
+<rect x="16" y="666" width="328" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="694.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">foreman-4</text>
+<rect x="16" y="722" width="328" height="48" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="750.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Cancel</text>
+<rect x="140" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<rect x="0" y="0" width="360" height="800" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
+</g>
+<text x="20" y="1838" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Reopen a blocked task, 390 x 844</text>
+<g transform="translate(20 1848)">
+<clipPath id="clip5"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<g clip-path="url(#clip5)">
+<rect x="16" y="30" width="358" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
+<text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Tenant downloads invoices</text>
+<text x="16" y="96" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#777777" text-anchor="start">TASK</text>
+<rect x="48.4" y="82" width="59.12" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="77.96" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Blocked</text>
+<text x="16" y="128" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Add CSV endpoint</text>
+<text x="16" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">0 of 1 implemented, blocks 1</text>
+<rect x="16" y="160" width="358" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<rect x="283.76" y="162" width="82.24" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="324.88" y="188.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer</text>
+<text x="28" y="189" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Owner: agent-7</text>
+<rect x="16" y="216" width="242.72" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="28" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">My week via Billing export</text>
+<line x1="214.72" y1="222" x2="214.72" y2="254" stroke="#555555" stroke-width="1"/>
+<text x="236.72" y="243" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">x</text>
+<rect x="266.72" y="216" width="57.6" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="295.52" y="242.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ Add</text>
+<text x="16" y="280" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Blocked: waiting on the billing token.</text>
+<rect x="16" y="293" width="114" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="73" y="319.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Open again</text>
+<rect x="138" y="293" width="114" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="319.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Drop</text>
+<rect x="260" y="293" width="114" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="317" y="319.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Ask</text>
+<rect x="16" y="345" width="119.333" height="44" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="75.6667" y="372" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Timeline</text>
+<rect x="135.333" y="345" width="119.333" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="195" y="372" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Refs 4</text>
+<rect x="254.667" y="345" width="119.333" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="314.333" y="372" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Questions</text>
+<rect x="16" y="397" width="358" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="417" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 14:02  agent-7</text>
+<rect x="311.04" y="405" width="52.96" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="337.52" y="419" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Choice</text>
+<text x="26" y="443" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Streams rows; a month fits in memory today.</text>
+<rect x="16" y="463" width="358" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="483" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 11:40  foreman-2</text>
+<rect x="286.4" y="471" width="77.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="325.2" y="485" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Supervisor</text>
+<text x="26" y="509" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Keep the column order of the invoice page.</text>
+<rect x="16" y="529" width="358" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="549" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 09:15  agent-7</text>
+<rect x="286.4" y="537" width="77.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="325.2" y="551" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Transition</text>
+<text x="26" y="575" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Blocked, then open again: token renewed.</text>
+</g>
+<rect x="0" y="788" width="390" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="4" y="794" width="122" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
+<text x="65" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<rect x="134" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="195" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<rect x="264" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="325" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
+<rect x="155" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
+</g>
+<text x="450" y="1838" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Reopen a blocked task, 360 x 800</text>
+<g transform="translate(450 1848)">
+<clipPath id="clip6"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<g clip-path="url(#clip6)">
+<rect x="16" y="30" width="328" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
+<text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Tenant downloads invoices</text>
+<text x="16" y="96" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" fill="#777777" text-anchor="start">TASK</text>
+<rect x="48.4" y="82" width="59.12" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="77.96" y="96" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Blocked</text>
+<text x="16" y="128" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Add CSV endpoint</text>
+<text x="16" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">0 of 1 implemented, blocks 1</text>
+<rect x="16" y="160" width="328" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<rect x="253.76" y="162" width="82.24" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="294.88" y="188.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer</text>
+<text x="28" y="189" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Owner: agent-7</text>
+<rect x="16" y="216" width="242.72" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="28" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">My week via Billing export</text>
+<line x1="214.72" y1="222" x2="214.72" y2="254" stroke="#555555" stroke-width="1"/>
+<text x="236.72" y="243" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">x</text>
+<rect x="266.72" y="216" width="57.6" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="295.52" y="242.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ Add</text>
+<text x="16" y="280" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Blocked: waiting on the billing token.</text>
+<rect x="16" y="293" width="104" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="68" y="319.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Open again</text>
+<rect x="128" y="293" width="104" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="319.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Drop</text>
+<rect x="240" y="293" width="104" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="292" y="319.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Ask</text>
+<rect x="16" y="345" width="109.333" height="44" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="70.6667" y="372" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Timeline</text>
+<rect x="125.333" y="345" width="109.333" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180" y="372" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Refs 4</text>
+<rect x="234.667" y="345" width="109.333" height="44" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="289.333" y="372" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Questions</text>
+<rect x="16" y="397" width="328" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="417" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 14:02  agent-7</text>
+<rect x="281.04" y="405" width="52.96" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="307.52" y="419" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Choice</text>
+<text x="26" y="443" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Streams rows; a month fits in memory today.</text>
+<rect x="16" y="463" width="328" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="483" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 11:40  foreman-2</text>
+<rect x="256.4" y="471" width="77.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="295.2" y="485" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Supervisor</text>
+<text x="26" y="509" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Keep the column order of the invoice page.</text>
+<rect x="16" y="529" width="328" height="66" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="26" y="549" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Dec 3 09:15  agent-7</text>
+<rect x="256.4" y="537" width="77.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="295.2" y="551" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Transition</text>
+<text x="26" y="575" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Blocked, then open again: token renewed.</text>
+</g>
+<rect x="0" y="744" width="360" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="4" y="750" width="112" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
+<text x="60" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<rect x="124" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="180" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<rect x="244" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="300" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
+<rect x="140" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<rect x="0" y="0" width="360" height="800" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
+</g>
+<text x="20" y="2732" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Finish a bound decision after taking the seat, 390 x 844</text>
+<g transform="translate(20 2742)">
+<clipPath id="clip7"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<g clip-path="url(#clip7)">
+<text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
+<rect x="272.08" y="30" width="101.92" height="44" rx="4" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="323.04" y="56.32" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Driver: you</text>
+<rect x="16" y="86" width="358" height="124" rx="6" fill="#f7f7f7" stroke="#dddddd" stroke-width="1"/>
+<text x="28" y="106" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">foreman-2 on Tenant downloads invoices, 2 h</text>
+<rect x="28" y="114" width="65.28" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="60.64" y="128" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Deciding</text>
+<text x="28" y="156" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Ship the export without PDF?</text>
+<text x="28" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Decision by ana: "Yes. PDF moves to next</text>
+<text x="28" y="196" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">week."</text>
+<rect x="16" y="218" width="358" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="195" y="244.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Finish deciding</text>
+<rect x="16" y="270" width="358" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="362" y="299" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<text x="28" y="299" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">History, last 7 days (3)</text>
+</g>
+<rect x="0" y="788" width="390" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="4" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="65" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
+<rect x="134" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="195" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<rect x="264" y="794" width="122" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
+<text x="325" y="820" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  3</text>
+<rect x="155" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="844" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
+</g>
+<text x="450" y="2732" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Finish a bound decision after taking the seat, 360 x 800</text>
+<g transform="translate(450 2742)">
+<clipPath id="clip8"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<g clip-path="url(#clip8)">
+<text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
+<rect x="242.08" y="30" width="101.92" height="44" rx="4" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="293.04" y="56.32" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Driver: you</text>
+<rect x="16" y="86" width="328" height="124" rx="6" fill="#f7f7f7" stroke="#dddddd" stroke-width="1"/>
+<text x="28" y="106" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">foreman-2 on Tenant downloads invoices, 2 h</text>
+<rect x="28" y="114" width="65.28" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="60.64" y="128" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Deciding</text>
+<text x="28" y="156" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Ship the export without PDF?</text>
+<text x="28" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Decision by ana: "Yes. PDF moves to next</text>
+<text x="28" y="196" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">week."</text>
+<rect x="16" y="218" width="328" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="180" y="244.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Finish deciding</text>
+<rect x="16" y="270" width="328" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="332" y="299" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<text x="28" y="299" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">History, last 7 days (3)</text>
+</g>
+<rect x="0" y="744" width="360" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
+<rect x="4" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="60" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
+<rect x="124" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+<text x="180" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<rect x="244" y="750" width="112" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
+<text x="300" y="776" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  3</text>
+<rect x="140" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<rect x="0" y="0" width="360" height="800" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
+</g>
+<text x="20" y="3636" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222222">The Driver transfers an owned task or a directed story from the owner or foreman row. Open again moves a Blocked item back to Open.</text>
+<text x="20" y="3656" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222222">After a seat transfer, the new holder sees the bound text and its original author, and Finish deciding sends that text.</text>
+</svg>

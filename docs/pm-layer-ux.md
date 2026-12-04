@@ -4,6 +4,30 @@
 
 The board is the main view of the dashboard's project-management layer. It shows one swim lane per project. Each lane holds cards for the epics, stories or tasks in that project, sorted by state. A card names its owner and shows a badge when the item stalls or waits on a question. Opening a card shows the item with its timeline, its references and its transitions. Two more views sit beside the board. The question inbox holds the reader's threads. The decision queue holds the entries that wait on the Driver. Each control's intent is listed in the appendix.
 
+## Phone first
+
+The Driver runs the project from a phone. Every view and every Driver action is designed at phone width first, then widened for a desktop. The two reference screens are 390 x 844 and 360 x 800 CSS pixels. Each phone mockup draws every screen at both sizes, at full height. A keyboard takes 336 px at 390 x 844 and 300 px at 360 x 800.
+
+A reviewer checks these rules on a screenshot at both sizes:
+
+- P1. The page never scrolls sideways. No element is wider than the screen.
+- P2. Every tap target draws a cell of 44 x 44 px or more, with its label inside. Back, each tab bar cell, each list row and each form's x are such cells. A chip that opens details and also removes draws its remove cell (x) apart from its label cell.
+- P3. With the keyboard open, the focused field and the primary action both sit in view above the keyboard, without scrolling. This holds for New project, Add work, Add to project, Add reference, the note composer, Ask, the Blocked and Drop reasons, Answer, Reply, and the Driver's Decide and Reply. Withdraw stays beside Reply while the sender writes.
+- P4. Every Driver action on a desktop also works on a phone. Transfer on the owner or foreman row transfers a task, a story or an epic. Open again reopens a Blocked item. After taking the seat, the holder sees Finish deciding on a bound decision.
+- P5. The author of every dashboard pull request for this layer must attach screenshots at 360 x 800 and 390 x 844 for the screens and states the change affects.
+
+Each screen adds its own checks:
+
+| Screen                             | Phone checks at 360 and 390 wide                                                                                                                                                                                                                                              |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Board                              | The level control, both filters, New project and the lane menu are 44 px cells. Each lane counter is its own 44 px cell, also on a collapsed lane. A long press on a card opens the card menu with Remove from this project.                                                  |
+| Drill-down at task, story and epic | Transitions, Ask, the tabs, Transfer, + Add and the child rows are 44 px cells. Each project chip and +1 is a separate cell. The task composer and its kind picker sit above the tab bar.                                                                                     |
+| Project membership and edit forms  | Each form passes P3. Add, Remove, Open item and each chip's x are 44 px cells.                                                                                                                                                                                                |
+| Inbox list                         | The three list tabs and each 80 px thread row are cells.                                                                                                                                                                                                                      |
+| Inbox thread                       | Answer, Reply, Withdraw and Open item are 44 px cells and pass P3.                                                                                                                                                                                                            |
+| Decision queue and Decide          | The Driver chip, Decide, Reply, Assign, Finish deciding, History and each linked reference row are 44 px cells. The chip opens the seat sheet, also on an empty queue. Its candidate rows and Transfer seat are 44 px cells for the holder and for an Owner without the seat. |
+| Empty, loading, error and stalled  | Try again, Report an issue, New project, the filters, Ask the owner and Add a supervisor note are 44 px cells. The empty timeline shows the kind picker and Add. Each placeholder keeps the bounds of the element it stands for.                                              |
+
 ## Scope
 
 This doc owns layout, navigation, breadcrumbs, URLs and the mapping of each control to an intent. [Product behaviour](pm-layer-product.md) owns every rule and every term. The views link these sections of it:
@@ -34,11 +58,11 @@ A level control picks the card kind: epics, stories or tasks. Stalled only and O
 
 ![Add work and references, wide screen](product/pm-edit-desktop.svg)
 
-![Add work and references, phone](product/pm-edit-phone.svg)
+![New project, Add work and references, phone](product/pm-edit-phone.svg)
 
 ![Picking a destination project, wide screen](product/pm-membership-desktop.svg)
 
-![Inherited membership refusal, phone](product/pm-membership-phone.svg)
+![Add to project and the inherited membership refusal, phone](product/pm-membership-phone.svg)
 
 The lane menu holds Add work and Archive. Add work searches items for that lane. Add to project on the drill-down fixes the item and asks for the destination among the open projects. A project that already holds the item reads In and names the ancestor. A chip names the ancestor that brings the item in. Its x, and Remove from this project on a card menu, can hit the W3 refusal. That refusal names the ancestor and links to it, and the chip stays.
 
@@ -55,6 +79,10 @@ The lane menu holds Add work and Archive. Add work searches items for that lane.
 ![Epic at full width](product/pm-drill-epic-desktop.svg)
 
 ![Epic, phone](product/pm-drill-epic-phone.svg)
+
+![Forms with the keyboard open, phone](product/pm-drill-forms-phone.svg)
+
+![Driver routes, phone](product/pm-driver-phone.svg)
 
 Every level uses one layout. The header shows kind, state, stall badge, title, reference rollup, owner or foreman, project chips and the kind's statement. Transition buttons sit under it. A story lists its tasks and an epic its stories, and a row opens that child. On a phone, story and epic open on that list, and a task opens on its timeline.
 
@@ -86,7 +114,7 @@ To me, From me and Answered hold the threads as Q9 assigns them. A dot marks an 
 
 ![Decision queue, wide screen](product/pm-decisions-desktop.svg)
 
-![Deciding, phone](product/pm-decisions-phone.svg)
+![Queue, Decide and Reply, phone](product/pm-decisions-phone.svg)
 
 The queue lists its entries in the order of D7, with the oldest open entry expanded. A question entry shows the asker, the item and the linked references with live state, at both widths. Assign entries carry Assign. Decide reads Deciding while it runs. A bound decision keeps its place and its Deciding mark on every later read, with its bound text and Finish deciding (D10, D11). The entry leaves when the read shows both halves. History, last 7 days lists the recent decisions.
 
@@ -148,7 +176,7 @@ Each intent is a row of the product doc's Operations by intent. Controls grouped
 | New project                                                                       | Create a project                                                      |
 | Archive                                                                           | Archive a project                                                     |
 | Timeline, kind chips                                                              | List an item's timeline, by kind                                      |
-| Done, met; Blocked; Drop                                                          | Transition an item                                                    |
+| Done, met; Blocked; Drop; Open again                                              | Transition an item                                                    |
 | Add a note, Add a supervisor note                                                 | Append a note                                                         |
 | Reference target search                                                           | Search reference targets                                              |
 | Add reference                                                                     | Add a reference                                                       |
@@ -161,7 +189,7 @@ Each intent is a row of the product doc's Operations by intent. Controls grouped
 | Withdraw                                                                          | Withdraw a question                                                   |
 | Queue, History last 7 days, Decisions tab count                                   | Get the decision queue                                                |
 | Decide, Finish deciding                                                           | Decide                                                                |
-| Assign                                                                            | Assign or transfer an owner or foreman                                |
+| Assign, Transfer                                                                  | Assign or transfer an owner or foreman                                |
 | Driver chip                                                                       | Get the Driver seat                                                   |
 | Transfer seat candidate list                                                      | List Driver seat candidates                                           |
 | Transfer seat                                                                     | Transfer the Driver seat                                              |
