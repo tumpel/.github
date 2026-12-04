@@ -40,7 +40,7 @@ A level control picks the card kind: epics, stories or tasks. Stalled only and O
 
 ![Inherited membership refusal, phone](product/pm-membership-phone.svg)
 
-The lane menu holds Add work and Archive. Add work searches items for that lane. Add to project on the drill-down fixes the item and asks for the destination among the open projects. A project that already holds the item reads In and names the ancestor. A chip names the ancestor that brings the item in. Its x can hit the W3 refusal. That refusal names the ancestor and links to it, and the chip stays.
+The lane menu holds Add work and Archive. Add work searches items for that lane. Add to project on the drill-down fixes the item and asks for the destination among the open projects. A project that already holds the item reads In and names the ancestor. A chip names the ancestor that brings the item in. Its x, and Remove from this project on a card menu, can hit the W3 refusal. That refusal names the ancestor and links to it, and the chip stays.
 
 ## Drill-down
 
@@ -134,7 +134,7 @@ The board sits at `/t/<tenantId>/board`, with `?level=` and `?filter=`. An item 
 
 ## Appendix of controls and operations
 
-Each intent is a row of the product doc's Operations by intent. Controls grouped in one row share one read.
+Each intent is a row of the product doc's Operations by intent. Controls grouped in one row use the same intent, each with its own inputs and its own call.
 
 | Controls                                                                          | Intent                                                                |
 | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -155,7 +155,7 @@ Each intent is a row of the product doc's Operations by intent. Controls grouped
 | Remove on a reference                                                             | Remove a reference                                                    |
 | Ask a question, Ask the owner                                                     | Ask a question                                                        |
 | Inbox lists, Inbox tab count, Questions tab                                       | List threads, by inbox list, subject or target                        |
-| Opening a thread                                                                  | Get a thread, then Mark a thread read                                 |
+| Opening a thread                                                                  | Get a thread; for its sender or target, then Mark a thread read       |
 | Answer                                                                            | Answer a question                                                     |
 | Reply                                                                             | Reply in a thread                                                     |
 | Withdraw                                                                          | Withdraw a question                                                   |

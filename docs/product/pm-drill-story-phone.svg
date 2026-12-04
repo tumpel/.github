@@ -11,7 +11,8 @@
 <rect x="127.6" y="115" width="150.4" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
 <text x="202.8" y="129" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Waiting on answer 2 h</text>
 <text x="36" y="156" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#222222" text-anchor="start">Tenant downloads invoices</text>
-<text x="36" y="176" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="start">1 of 2 implemented</text>
+<text x="36" y="176" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="start">0 of 1 implemented, review: merged</text>
+<g transform="translate(0 0) scale(1)">
 <circle cx="42" cy="194" r="6" fill="none" stroke="#555555" stroke-width="1.5"/>
 <text x="54" y="198" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">Foreman: foreman-2</text>
 <rect x="36" y="208" width="201.60000000000002" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
@@ -20,7 +21,6 @@
 <text x="258.0" y="222" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">+1</text>
 <text x="280.40000000000003" y="222" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">+ Add</text>
 <text x="36" y="252" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Outcome: A tenant downloads its invoices.</text>
-<text x="36" y="268" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start"></text>
 <rect x="36" y="278" width="92" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
 <text x="82.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Done, met</text>
 <rect x="136" y="278" width="80" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
@@ -66,6 +66,9 @@
 <text x="327.0" y="588" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
 <circle cx="394" cy="392" r="10" fill="#222222"/>
 <text x="394" y="396" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+</g>
+<g transform="translate(0 0) scale(1)">
+</g>
 <line x1="20" y1="706" x2="380" y2="706" stroke="#bbbbbb" stroke-width="1"/>
 <text x="80.0" y="736" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
 <text x="200.0" y="736" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
