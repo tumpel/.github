@@ -4,39 +4,38 @@
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Status  | Proposed                                                                                                                                                                                    |
 | Scope   | Product behaviour and vocabulary of the spine, working sets, the Driver seat, questions, notes, references and role grants. The API and storage shape belong to the architect's spec.      |
-| Related | [Project-management views](pm-layer-ux.md), [RFC: Foreman](RFC-TUM-Foreman.md), [RFC: Events](RFC-TUM-Events.md), [RFC: Triggers](RFC-TUM-Triggers.md), [Dashboard requirements](dashboard.md), [Limits](limits.md) |
+| Related | [Project-management views](pm-layer-ux.md), [RFC: Foreman](RFC-TUM-Foreman.md), [RFC: Events](RFC-TUM-Events.md), [RFC: Triggers](RFC-TUM-Triggers.md), [Dashboard requirements](dashboard.md) |
 
 ## Summary
 
 Tumpel tracks work in four kinds of item. A task is one owner's work with one definition of done. A story is an outcome that a foreman directs, and it closes when the outcome holds. An epic is a bounded theme with an end condition. A project is a time-scoped working set, such as "my week's work", that groups items and owns none of them. The board shows one swim lane per project.
 
-One seat, the Driver, owns the portfolio and answers the decision queue. A person or a chat agent holds it, and it moves by transfer. Agents ask questions through recall's question and answer threads, and tumpel shows a waiting question as a stall. Every item carries append-only notes with a kind, and typed references to issues, pull requests, docs, files and other items. The dashboard and the MCP server call the same operations, listed in the parity table.
+One seat, the Driver, owns the portfolio and answers the decision queue. A person or a chat agent holds it, and it moves by transfer. Agents ask questions through recall's question and answer threads, and tumpel shows a waiting question as a stall. Every item carries append-only notes with a kind, and typed references to issues, pull requests, docs, files and other items. The dashboard and the MCP server call the same operations.
 
-This doc owns behaviour and vocabulary. [Project-management views](pm-layer-ux.md) owns layout and links here for every rule. Sign-in, errors and live reads follow [Dashboard requirements](dashboard.md). Foremen and their subscriptions follow [RFC: Foreman](RFC-TUM-Foreman.md).
+This doc owns behaviour and vocabulary. [Project-management views](pm-layer-ux.md) owns layout, navigation, breadcrumbs, URLs and the mapping of each control to an intent listed here. Sign-in and errors follow [Dashboard requirements](dashboard.md). Foremen and their subscriptions follow [RFC: Foreman](RFC-TUM-Foreman.md).
 
 ## Vocabulary
 
-| Term             | Meaning                                                                                              |
-| ---------------- | ---------------------------------------------------------------------------------------------------- |
-| Item             | A task, story or epic. A project is a working set and holds items                                    |
-| Owner            | The one person or agent session that answers for a task or an epic                                   |
-| Director         | The foreman session that directs a story                                                             |
-| Agent            | A harness session acting with a turn token ([RFC: Foreman](RFC-TUM-Foreman.md) D8)                   |
-| Chat agent       | An MCP client outside a box, acting on a person's OAuth grant, such as a claude.ai conversation      |
-| Portfolio        | Every story and epic in the tenant                                                                   |
-| Driver seat      | The one tenant seat that owns the portfolio and answers the decision queue                           |
-| Driver grant     | The grant that lets a person or a chat agent take the Driver seat                                    |
-| Movement         | Any change on an item or its descendants: a transition, a note, an edit, a reference, a thread post  |
-| Stall            | An Open item with no movement for the stall window, or past its review date                          |
-| Rollup           | Values tumpel derives on read from an item's descendants or a project's content                      |
-| Brief            | An item's compiled prompt: its own fields and notes, then its parents' by reference                  |
-| Saved view       | A board filter kept in the URL. A theme without an end, such as "clear the backlog", is a saved view |
+| Term         | Meaning                                                                                                                       |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Item         | A task, story or epic. A project is a working set and holds items                                                            |
+| Owner        | The one member or agent session that answers for a task or an epic                                                           |
+| Foreman      | A session with an Active subscription ([RFC: Foreman](RFC-TUM-Foreman.md#the-foreman-and-its-subscription)). It directs a story |
+| Agent        | A harness session acting with a turn token ([RFC: Foreman, Origin](RFC-TUM-Foreman.md#origin))                                |
+| Chat agent   | An MCP client outside a box acting on one member's OAuth grant, such as a claude.ai conversation. The grant names it          |
+| Portfolio    | Every story and epic in the tenant                                                                                            |
+| Driver seat  | The one tenant seat that owns the portfolio and answers the decision queue                                                    |
+| Driver grant | The grant that lets a member or a chat agent take the Driver seat                                                             |
+| Movement     | A transition, an edit, a note, a reference change or a thread post on an item or its descendants                              |
+| Rollup       | Values tumpel derives on read from an item's descendants or a project's content                                              |
+| Brief        | An item's compiled prompt (N4)                                                                                                |
+| Saved view   | A board filter. A theme with no end, such as "clear the backlog", is a saved view and never an epic                         |
 
 ## Spine items
 
 ### Fields a person sees
 
-Every item shows: kind, title, state, owner or director, parent, last movement time, stall badge with its reason and age, open question count, rollup, references with their live state, and its timeline of notes and transitions. Each kind adds one statement:
+Every item shows: kind, title, state, owner or foreman, parent, last movement time, stall badge with reason and age, needs-an-owner or needs-a-director badge, open question count, rollup, references with their live state, and its timeline of notes and transitions. Each kind adds one statement:
 
 | Kind  | Statement          | Example                                                    |
 | ----- | ------------------ | ---------------------------------------------------------- |
@@ -46,43 +45,43 @@ Every item shows: kind, title, state, owner or director, parent, last movement t
 
 An epic also has a review date.
 
-S1: A task's parent is a story or an epic. A story's parent is an epic or nothing. An epic has no parent. An item has at most one parent and moves to another parent only through an edit by its owner, director or the Driver.
+S1: A task's parent is a story or an epic. A story's parent is an epic or nothing. An epic has no parent.
 
-S2: A task has one owner: a member or an agent session. An epic has one owner: a member, an agent session, or the Driver seat. A story has one director: a foreman (a session with an Active subscription) or the Driver seat. An item created without an owner or director gets the Driver seat. The Driver seat as owner follows the seat through transfers.
+S2: A task and an epic each have at most one owner: a member or an agent session. A story has at most one foreman. Foremen direct stories, and nobody else directs one.
 
-S3: Creating an item requires its statement. Creating an epic also requires a review date. Tumpel refuses an empty statement and an epic whose review date has passed.
+S3: Every item starts Open. Creating an item requires its statement, and an epic also requires a review date in the future. An item created without an owner, or a story created without a foreman, is Open and shows needs an owner or needs a director. It enters the decision queue (D6).
+
+S4: A story whose foreman's subscription is Paused or Ended, or whose foreman's session is archived, shows needs a director and enters the decision queue. It keeps naming that foreman, marked inactive. The badge clears when the subscription is Active again or the Driver assigns another foreman.
 
 ### Who creates and transfers
 
-| Kind  | Creates                                                               | Transfers owner or director                              |
-| ----- | --------------------------------------------------------------------- | -------------------------------------------------------- |
-| Task  | Any member; an agent under an item it owns or directs                 | The task's owner, its parent's owner or director, the Driver |
-| Story | Any member; an agent under an epic it owns                            | The Driver                                               |
-| Epic  | Any member; the Driver                                                | The epic's owner, the Driver                             |
+| Kind  | Creates                                                     | Assigns or transfers the owner or foreman                     |
+| ----- | ----------------------------------------------------------- | ------------------------------------------------------------- |
+| Task  | Any member; an agent under an item it owns or directs       | The task's owner, its parent's owner or foreman, the Driver   |
+| Story | Any member; an agent under an epic it owns                  | The Driver                                                    |
+| Epic  | Any member                                                  | The epic's owner, the Driver                                  |
 
-S4: Editing a title, a statement, a parent or a review date is open to the item's owner or director and the Driver. The timeline keeps the old text as an edit entry.
+S5: An item's owner or foreman and the Driver edit its title, statement, parent or review date. The timeline keeps the old value as an edit entry.
 
 ### States and transitions
 
-Every item has three states: Open, Blocked and Done. Done carries an outcome: Met or Dropped.
+Every item is Open, Blocked or Done. Done carries an outcome: Met or Dropped.
 
-| From    | To            | Who                          | Carries                     |
-| ------- | ------------- | ---------------------------- | --------------------------- |
-| Open    | Blocked       | Owner or director, the Driver | A reason, required          |
-| Blocked | Open          | Owner or director, the Driver | Nothing                     |
-| Open    | Done, Met     | Owner or director, the Driver | Nothing                     |
-| Open    | Done, Dropped | Owner or director, the Driver | A reason, required          |
-| Blocked | Done, Dropped | Owner or director, the Driver | A reason, required          |
+| From    | To            | Carries            |
+| ------- | ------------- | ------------------ |
+| Open    | Blocked       | A reason, required |
+| Blocked | Open          | Nothing            |
+| Open    | Done, Met     | Nothing            |
+| Open    | Done, Dropped | A reason, required |
+| Blocked | Done, Dropped | A reason, required |
 
-S5: Done is final. A mistaken Done is fixed by a new item that mentions the old one.
+S6: The item's owner or foreman and the Driver make every transition. A Blocked item whose statement holds returns to Open before Done, Met.
 
-S6: A task hands off independently. Its owner marks it Done, Met when its definition of done holds. That transition waits on no parent, sibling, review or approval.
+S7: Done is final. A Done item accepts notes and references. Tumpel refuses its transitions, edits and transfers. A mistaken Done is fixed by a new item that mentions the old one.
 
-S7: A story closes when true. Its director marks it Done, Met when the outcome holds, whatever the state of its tasks. In the same operation, tumpel marks each Open or Blocked task under it Done, Dropped with the reason "story closed". All tasks reaching Done never closes a story by itself.
+S8: A task hands off independently. Its owner marks it Done, Met when its definition of done holds. That waits on no parent, sibling, review or approval.
 
-S8: An epic ends on its end condition. Its owner marks it Done, Met when the condition holds. In the same operation, tumpel drops every Open or Blocked story and task under it with the reason "epic closed".
-
-S9: An epic past its review date and still Open stalls with the reason "past review date". Its owner clears the stall by closing it or by moving the review date forward, which shows as an edit.
+S9: A story closes when true: its foreman marks it Done, Met when the outcome holds, whatever state its tasks are in. An epic ends on its end condition: its owner marks it Done, Met when the condition holds. Closing a parent never changes a child. Each unfinished child keeps its state and owner and stays on the board and in the parent's rollup. All tasks reaching Done never closes a story.
 
 S10: Transitions and notes are separate. A note never changes a state, and a transition is never a note. Both show in one timeline, each marked as what it is.
 
@@ -90,79 +89,103 @@ S10: Transitions and notes are separate. A note never changes a state, and a tra
 
 S11: A story's and an epic's rollup is "Met tasks of all tasks" over their descendant tasks. A Dropped task leaves both numbers. A task's rollup is its own state.
 
-S12: A card also shows the count of open questions on the item and its descendants, and the count of stalled descendants.
+S12: A card also shows the count of open questions on the item and its descendants and the count of stalled descendants.
 
-S13: Tumpel derives every rollup on read. No operation writes a rollup.
+S13: Tumpel derives every rollup on read. No operation writes one.
+
+## Stall rule
+
+T1: Only an Open item stalls. The stall window is 60 minutes. An item is stalled when one of these holds, and its badge shows the first that holds:
+
+| Order | Reason              | Holds when                                                                                   | Age counts from              | Clears when                          |
+| ----- | ------------------- | -------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------ |
+| 1     | Waiting on a question | Its owner or foreman asked a question about the item more than 60 minutes ago, still open  | That oldest open question    | The question is answered or withdrawn |
+| 2     | Past review date    | It is an epic and its review date has passed                                                 | The review date              | It is Done or the date moves forward |
+| 3     | No movement         | Nothing moved on it or its descendants for 60 minutes                                        | The last movement            | Anything moves                       |
+
+T2: A recent movement never clears reason 1 or 2. An item that stops matching every row loses the badge.
+
+T3: The board shows a badge within one minute of the moment its rule starts to hold and removes it within one minute of the moment it stops, while the board stays open.
 
 ## Projects
 
-W1: Any member creates a project with a name and a date range. The dates label the lane. They never change membership or state. A project is created and archived. Its name and dates never change.
+W1: Any member creates a project with a name and a date range. The dates label the lane and never change membership or state. Name and dates are fixed at creation.
 
-W2: A member adds items to a project and removes them. Each change shows as movement on the project only. An item in a project belongs to it, together with all its descendants. That set is the project's content.
+W2: Any member adds items to an open project and removes them. An added item brings all its descendants, now and later. That set is the project's content.
 
 W3: Adding an item already in the content succeeds and changes nothing. Removing an item that is in the content only through an added ancestor fails, and the refusal names that ancestor.
 
-W4: Archiving removes the lane from the board and leaves every item as it was. An archived project accepts no additions or removals and stays readable through the project list with its archived filter.
+W4: Any member archives a project. Archiving removes its lane from the board and leaves every item as it was. An archived project refuses additions and removals. Its content and rollup stay derived on read, so they show later changes to its items and new descendants.
 
 W5: A project's rollup is "Met tasks of all tasks" over its content, with each task counted once.
 
-W6: An item can sit in many projects. Values that follow the item read the same in every lane: state, owner or director, stall, open questions, notes, references and the item's rollup. Values scoped to a lane: the lane's rollup, its counters, the card's "also in" list naming the other projects, and the breadcrumb, which starts at the project the reader came from.
+W6: An item can sit in many projects. These follow the item and read the same in every lane: state, owner or foreman, badges, open questions, notes, references and the item's rollup. These belong to one lane: the lane's rollup, its counters, and the card's list of the other projects that hold the item.
 
-W7: A lane's stalled counter counts the cards at the board's current level that carry a stall badge. A card with a stall badge always counts in its lane. The open question counter counts distinct open questions on any item in the content.
-
-W8: A drill-down opened outside a lane, from the inbox or a direct URL, starts its breadcrumb at the item's top ancestor and lists the projects the item is in.
+W7: A lane's stalled counter counts the cards at the board's current level that carry a stall badge, so every stalled card counts in its lane. The open question counter counts distinct open questions on any item in the content.
 
 ## The Driver seat
 
-D1: Each tenant has one Driver seat, always held. The first Owner holds it when the tenant starts.
+D1: Each tenant has one Driver seat, always held by one holder of the Driver grant. The first Owner holds both when the tenant starts.
 
-D2: An Owner gives the Driver grant to a member or to a chat agent's grant, and takes it away. Only a holder of the Driver grant takes the seat. An agent session never holds the grant or the seat.
+D2: An Owner gives the Driver grant to a member or to a chat agent's OAuth grant, and takes it away. An agent session never holds the grant or the seat.
 
-D3: The holder or any Owner transfers the seat to another holder of the Driver grant. The transfer takes effect at once. From that moment tumpel refuses every Driver action of the previous holder, including a call already in flight that has not committed. The refusal names the new holder.
+D3: The holder or any Owner transfers the seat to another holder of the Driver grant. The transfer takes effect when it commits. From then on tumpel refuses every Driver action of the previous holder that has not committed, and the refusal names the new holder.
 
-D4: When the holder loses the Driver grant or leaves the tenant, the seat moves to the Owner who made that change.
+D4: When the holder loses the Driver grant, leaves the tenant, or its chat agent's OAuth grant expires or is revoked, the seat moves at once to the earliest-joined Owner who holds the Driver grant. When no Owner holds it, the earliest-joined Owner gets the grant and the seat. The previous holder loses Driver writes at that moment.
 
-D5: The Driver owns the portfolio. The seat is owner or director of last resort for every story and epic (S2), may transition and transfer any item, and holds the decision queue.
+D5: The Driver owns the portfolio: the Driver assigns owners and foremen, may transition and transfer any item, and answers the decision queue. The Driver assigns a foreman and never directs a story.
 
 ### Decision queue
 
-D6: The decision queue holds every open question whose target is the Driver seat, oldest first by the time asked. Tumpel accepts a question to the Driver seat only when its subject is an item, so each decision has an item to land on.
+D6: The decision queue holds three kinds of entry:
 
-D7: The Driver answers with Decide. Decide is one operation. It posts the answer to the asker and appends a decision note with the same text to the subject item. The question leaves the queue only once both exist.
+| Entry           | Enters when                                                | Leaves when                                             | Answered by     |
+| --------------- | ---------------------------------------------------------- | ------------------------------------------------------- | --------------- |
+| Question        | A question targets the Driver seat                         | Its answer and its decision note both exist             | Decide          |
+| Assign an owner | A task or epic is Open with no owner                       | It has an owner or is Done                              | Assign an owner |
+| Assign a foreman | A story shows needs a director (S3, S4)                   | Its foreman is active or it is Done                     | Assign a foreman |
 
-D8: Decide is keyed by the question. A repeated Decide with the same text returns the first result and writes nothing new. A Decide with different text on a decided question is refused, and the refusal shows the decision on record. When one half exists and the other failed, the question stays in the queue marked Deciding. Repeating Decide writes the missing half only.
+D7: The queue lists entries oldest first by the time each entered. Entries with the same time keep the order tumpel received them in. An entry keeps its place until it leaves.
 
-D9: The Driver can reply before deciding. A reply keeps the question in the queue.
+D8: Tumpel accepts a question to the Driver seat only when its subject is an item.
 
-D10: The queue keeps the questions decided in the last 7 days below the open ones, newest first, each with its decision.
+D9: Decide is one operation on a question entry. It posts the answer to the asker and appends a Decision note with the same text to the subject item.
 
-D11: A reader without the seat sees the queue read-only, with the holder's name.
+D10: The first accepted Decide binds its text and author to the question before either half is written. A later or concurrent Decide with the same text returns that decision and writes only a missing half. A Decide with different text is refused and shows the bound text. A new holder after a transfer finishes a bound decision with the bound text, and the note keeps the original author.
+
+D11: Until both halves exist, the entry stays in its place marked Deciding, also when recall already shows the answer.
+
+D12: The Driver can reply to a question before deciding. A reply keeps the entry in the queue.
+
+D13: The queue lists the questions decided in the last 7 days below the open entries, newest first, each with its decision.
+
+D14: A reader without the seat sees the queue read-only, with the holder's name.
 
 ## Questions
 
-Q1: Questions, answers and replies live in recall and follow recall's thread design: one question, at most one answer, then replies, in one thread. Tumpel stores no thread. The board, the inbox and the drill-down read threads from recall.
+Q1: Questions, answers and replies live in recall and follow its [question and answer design](https://github.com/mvhenten/recall/blob/85306a932c2d83ae07a52775b567bd2fe0134962/README.md#questions-and-answer-webhooks): one question, at most one answer, then replies, in one thread. Tumpel posts and reads them through recall. Tumpel stores no thread.
 
-Q2: Every message carries a protocol envelope: sender, target, kind (question, answer or reply) and thread id. A sender or target is a person, an agent session or the Driver seat, each named by URI. A question can carry a subject URI, such as an item. No field names a tumpel internal, so any system that speaks the envelope can ask or answer.
+Q2: Every message carries an envelope: sender, target, kind (question, answer or reply) and thread id. A sender or target is a member, an agent session, a chat agent or the Driver seat, each named by URI. A question can carry a subject URI, such as an item. No field names a tumpel internal, so another system that speaks the envelope can take part.
 
-Q3: Recall delivers messages over tumpel's webhook subscriptions ([RFC: Events](RFC-TUM-Events.md) D7), signed per Standard Webhooks. Each answer produces one `answer.posted` delivery. A retry repeats its delivery id, so a receiver acts on it once.
+Q3: A chat agent's message names its OAuth grant as sender, and readers see it as the client acting for its member. Tumpel sets every sender from the authenticated caller. The answering party is the sender of the answer.
 
-Q4: Anyone in the tenant asks: a member, an agent, a chat agent. Ask the owner on an item targets its owner or director at the moment of asking.
+Q4: Recall publishes `answer.posted` once per answer and signs it per [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md), with the secret recall issued when tumpel registered its receiver. Tumpel registers one receiver per tenant, verifies every delivery's signature and acts once per `webhook-id`. A lost delivery comes back through recall's redelivery with the same `webhook-id`.
 
-Q5: The target answers. For the Driver seat, the current holder answers, through Decide. The sender and the target reply. Everyone else in the tenant reads.
+Q5: Any member, agent or chat agent asks. Ask the owner on an item targets its owner or foreman at the moment of asking.
 
-Q6: Tumpel sends an answer, and each later reply, to an asking agent session as its next turn, queued behind its running turn. The turn names the thread and the subject item. Tumpel sends one turn per answer delivery id. A person sees the answer in the inbox under From me, with a dot until read.
+Q6: The target answers. For the Driver seat, the holder answers through Decide. The sender and the target reply. Everyone else in the tenant reads.
 
-Q7: A question stays open until answered or withdrawn. Only its sender withdraws it. Tumpel withdraws an agent's open questions when its session is archived. A question to a member who leaves the tenant moves to the Driver seat.
+Q7: Tumpel sends the answer, and each later reply, to an asking agent session as its next turn, behind its running turn. The turn names the thread and the subject. Tumpel sends one turn per `webhook-id`.
 
-Q8: The inbox shows three lists. To me holds open threads whose target is the reader, or the Driver seat while the reader holds it. From me holds the threads the reader sent. Answered holds answered threads of either side, and moves a thread to the top on each new reply.
+Q8: A question stays open until answered or withdrawn. Its sender withdraws it. Tumpel withdraws an agent's open questions when its session is archived, and a member's questions to and from that member when they leave the tenant. A withdrawn thread is final and never enters the decision queue.
 
-### The stall rule
+Q9: Every thread a reader takes part in sits in one inbox list, checked in this order:
 
-Q9: An item is stalled when it is Open and nothing moved on it or its descendants for the stall window. The window is a tenant limit, 60 minutes by default, set like the others in [Limits](limits.md). Blocked and Done items never stall.
+1. To me: it is open and targets the reader, or the Driver seat while the reader holds it. Or it holds a reply the reader has not read.
+2. From me: the reader sent it and it is open.
+3. Answered: every other thread.
 
-Q10: A stall carries one reason. "Waiting on a question" applies when the owner or director has an open question about the item, and names the oldest one. "Past review date" applies per S9. "No movement" covers the rest. The stall age counts from the last movement.
-
-Q11: Asking a question is movement. A question unanswered past the window therefore stalls its item with "waiting on a question".
+Opening a thread marks it read. An answered thread with an unread reply sits in To me until read, then in Answered.
 
 ## Notes
 
@@ -170,120 +193,147 @@ N1: A note is an append-only entry on one item with a kind, an author, a time an
 
 N2: The initial kinds:
 
-| Kind       | Meaning                                         | Who writes it                                                                |
-| ---------- | ----------------------------------------------- | ---------------------------------------------------------------------------- |
-| Supervisor | Guidance for the item's owner or director       | Any member, the Driver, the owner or director of an ancestor                 |
-| Choice     | A choice the owner made and why                 | The item's owner or director                                                 |
-| Decision   | A decision that binds the item and its subtree  | The Driver, through Decide or a direct note                                  |
+| Kind       | Meaning                                        |
+| ---------- | ---------------------------------------------- |
+| Supervisor | Guidance for the item's owner or foreman       |
+| Choice     | A choice the owner or foreman made and why     |
+| Decision   | A decision that binds the item and its subtree |
 
-N3: The composer picks a default kind by role: Choice for the owner, Decision for the Driver, Supervisor for everyone else. The author sees and changes the kind before adding.
+N3: Each author may write these kinds on an item, and the composer opens on the default:
 
-N4: An item's brief is its kind, title, statement, state, references with live state, and every note on it, oldest first. The parent rollup follows: for each ancestor, nearest first, its title, statement and Supervisor and Decision notes. The brief references ancestor notes. Tumpel copies no note to a child. A project never enters a brief.
+| Author                                   | May write                      | Default    |
+| ---------------------------------------- | ------------------------------ | ---------- |
+| The Driver                               | Decision, Supervisor, and Choice when it owns the item | Decision |
+| The item's owner or foreman              | Choice, and Supervisor when it is a member | Choice |
+| An ancestor's owner or foreman           | Supervisor                     | Supervisor |
+| Any other member                         | Supervisor                     | Supervisor |
 
-N5: Starting an agent on a task or an epic starts a session whose first prompt is the brief, and makes that session the owner. A foreman reads its story's brief through the same read. When a brief exceeds the size the architect sets, Choice notes drop first, oldest first, and Decision notes never drop.
+The author sees the kind and changes it to any kind it may write before adding. Decide writes its Decision note itself.
 
-N6: A kind that grows its own lifecycle, queries or constraints becomes its own primitive through a design change. The kind list grows only by that change or by a new append-only kind.
+N4: An item's brief has two parts. First the item: kind, title, statement, state, owner or foreman, references with live state, then its notes oldest first. Then each ancestor, nearest first: kind, title, statement, then its Supervisor and Decision notes oldest first. The brief references ancestor notes, and tumpel copies no note to a child. A project never enters a brief.
+
+N5: A brief over the size the architect sets leaves out the item's Choice notes, oldest first, until it fits, and states how many it left out. Supervisor and Decision notes never leave. A brief that still does not fit is refused, naming its size and the limit.
+
+N6: Start an agent on a task or an epic starts a session whose first prompt is the brief and makes that session the owner. It follows the assign rule for that kind. A foreman reads its story's brief through Read a brief. Both get the same text for the same item at the same moment.
+
+N7: A kind that grows its own lifecycle, queries or constraints becomes its own primitive through a design change.
 
 ## References
 
-R1: A reference is a typed link from an item to a URI: a GitHub issue, a GitHub pull request, a doc, a file, or another item. The types form a closed set:
+R1: A reference is a typed link from an item to a URI: a GitHub issue, a GitHub pull request, a doc, a file, or another item. The types form a closed set. Each type accepts some target kinds and rolls up by its own rule:
 
-| Type       | Meaning                       | Rollup rule                                                                                                                                                   |
-| ---------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| implements | The item delivers the target  | Done when the issue is closed as completed, the pull request merged, or the item Met. The item shows "k of n implemented". At n of n, an Open item shows "ready to close" |
-| blocks     | The item blocks the target    | While the item is not Done, the target shows "waiting on" the item. The item shows "blocks n"                                                                 |
-| reviews    | The item reviews the target   | The item shows the pull request's review state: open, changes requested, approved, merged or closed                                                          |
-| mentions   | The item points at the target | The item shows the target's state. No rollup                                                                                                                  |
+| Type       | Targets                         | Rollup on the item                                                                                                                                                                       |
+| ---------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| implements | Issue, pull request, item       | "k of n implemented". n counts every implements reference. k counts an issue closed as completed, a merged pull request, an item Done, Met. With n of n on an Open item, it adds "ready to close". With no implements reference, no line shows |
+| blocks     | Issue, pull request, item       | "blocks n". n counts references whose target is unfinished while the item is not Done. A target item shows "waiting on" the item for as long as it counts. Tumpel writes nothing to an external target |
+| reviews    | Pull request                    | The pull request's state, the first that holds: merged, closed, draft, changes requested, approved, open. A review counts by each reviewer's latest one                                 |
+| mentions   | Any                             | No rollup. The link shows its target's state                                                                                                                                              |
 
-R2: References never change a state (S10). "Ready to close" and "waiting on" are hints. The owner still transitions.
+R2: An unfinished target is an open issue, an open or draft pull request, or an item not Done.
 
-R3: Each target shows its live state: an issue as open, completed or not planned; a pull request as draft, open, merged or closed; an item as its state; a doc or file as File. A target tumpel cannot read shows Unknown with its last known state and when it was read.
+R3: Each target shows its live state: an issue as open, completed or not planned; a pull request as draft, open, merged or closed; an item as its state; a doc or file as File. A target tumpel cannot read shows Unknown with its last known state and when it was read. Unknown counts as unfinished.
 
-R4: The rolled-up result shows on the card under the title and in the drill-down header. The References column lists each link under its type with its live state.
+R4: References never change a state. "Ready to close" and "waiting on" are hints, and the owner or foreman still transitions.
 
-R5: Any member and the item's owner or director add and remove references. Each change is movement and shows in the timeline.
+R5: The rollup shows on the card and in the item's header. The item lists each link under its type with its live state.
+
+R6: Any member and the item's owner or foreman add and remove references. Each change is movement and shows in the timeline.
 
 ## Role grants
 
-G1: Tumpel checks every grant at the API. The dashboard and the MCP tools call the same operations, so the MCP boundary enforces the same rules. Every refusal is a Problem naming the grant the caller lacks.
+G1: Tumpel checks every rule at the API, and the MCP tools call the same operations, so both clients get the same answer. Every refusal is a Problem that names the rule the caller fails.
 
-G2: Driver actions require the caller to hold the seat at commit: Decide, a Decision note, a reply in a Driver thread as the Driver, a transition or transfer of an item the caller does not own or direct, and transferring the seat. An Owner may transfer the seat without holding it (D3).
+G2: Driver actions need the caller to hold the seat when the action commits: Decide, a Decision note, a reply as the Driver, an assignment the assign table gives only to the Driver, and a transition or transfer of an item the caller neither owns nor directs. An Owner transfers the seat without holding it (D3).
 
-G3: An agent acts on items it owns or directs, and on their descendants: it creates tasks, transitions, appends notes of its allowed kinds and edits references. It asks, replies and withdraws in its own threads. Tumpel refuses every other write that carries a turn token.
+G3: An agent follows the same actor rule as any caller for each operation: the create, assign and transition rules, N3 for notes, R6 for references and Q5 and Q6 for threads. Owning an item gives no rights over a descendant's transitions. Tumpel refuses a Driver action that carries a turn token.
 
 G4: An Owner gives and takes the Driver grant.
 
-## Parity
+## Operations by intent
 
-Every row is one operation, with one MCP tool and one dashboard control. The architect names each in TypeSpec.
+Each intent is one operation with one MCP tool and one CLI command, per [API](https://github.com/tumpel/control-plane/blob/main/rules/api.md) rule 5 and the [public surface](https://github.com/tumpel/control-plane/blob/main/doc/surface.md). [Project-management views](pm-layer-ux.md) maps each control to these intents. The architect names each operation.
 
-| Intent                                   | Kind  | Used by                    | Who may call                              |
-| ---------------------------------------- | ----- | -------------------------- | ----------------------------------------- |
-| List projects with rollups and counters  | Read  | Board                      | Any member                                |
-| List items, by kind, text, parent, state, stall, project | Read | Board, pickers  | Any member, agents                        |
-| Get an item with rollup and live references | Read | Drill-down, decision queue | Any member, agents                       |
-| List an item's timeline, by kind         | Read  | Drill-down                 | Any member, agents                        |
-| Read an item's brief                     | Read  | Agents, drill-down         | Any member, agents                        |
-| List threads: to me, from me, answered, by subject, to the Driver seat | Read | Inbox, decision queue, drill-down | Any member, agents |
-| Get a thread                             | Read  | Inbox, decision queue      | Any member, agents                        |
-| Get the Driver seat                      | Read  | Header, decision queue     | Any member, agents                        |
-| Create a project                         | Write | Board                      | Any member                                |
-| Archive a project                        | Write | Board                      | Any member                                |
-| Add items to a project                   | Write | Board, drill-down          | Any member                                |
-| Remove an item from a project            | Write | Board, drill-down          | Any member                                |
-| Create an item                           | Write | Board, drill-down          | Per S3 and the create table               |
-| Edit an item                             | Write | Drill-down                 | Per S4                                    |
-| Transition an item                       | Write | Drill-down, board          | Per the transition table                  |
-| Transfer an item's owner or director     | Write | Drill-down                 | Per the transfer table                    |
-| Start an agent on an item                | Write | Drill-down                 | Any member, the Driver                    |
-| Append a note                            | Write | Drill-down, stalled card   | Per N2                                    |
-| Add a reference                          | Write | Drill-down                 | Per R5                                    |
-| Remove a reference                       | Write | Drill-down                 | Per R5                                    |
-| Ask a question                           | Write | Drill-down, stalled card   | Any member, agents, chat agents           |
-| Answer a question                        | Write | Inbox                      | The target                                |
-| Reply in a thread                        | Write | Inbox, decision queue      | Sender and target                         |
-| Withdraw a question                      | Write | Inbox                      | Sender                                    |
-| Decide                                   | Write | Decision queue             | The Driver                                |
-| Transfer the Driver seat                 | Write | Decision queue, header     | The Driver, an Owner                      |
-| Give or take the Driver grant            | Write | Members                    | An Owner                                  |
-
-The board's counters, filters and level control reuse List projects and List items. The decision history reuses List threads. Try again repeats the failed read.
+| Intent                                        | Kind  | Who may call                          |
+| --------------------------------------------- | ----- | ------------------------------------- |
+| List projects with rollups and counters       | Read  | Any member, agents                    |
+| List the projects that hold an item           | Read  | Any member, agents                    |
+| List items, by kind, text, parent, state, badge, project | Read | Any member, agents             |
+| Get an item with rollup and live references   | Read  | Any member, agents                    |
+| List an item's timeline, by kind              | Read  | Any member, agents                    |
+| Read a brief                                  | Read  | Any member, agents                    |
+| Search reference targets                      | Read  | Any member, agents                    |
+| List threads, by inbox list, subject or target | Read | Any member, agents                    |
+| Get a thread                                  | Read  | Any member, agents                    |
+| Get the decision queue                        | Read  | Any member, agents                    |
+| Get the Driver seat                           | Read  | Any member, agents                    |
+| List Driver seat candidates                   | Read  | The Driver, an Owner                  |
+| Create a project                              | Write | Any member                            |
+| Archive a project                             | Write | Any member                            |
+| Add items to a project                        | Write | Any member                            |
+| Remove an item from a project                 | Write | Any member                            |
+| Create an item                                | Write | The create table                      |
+| Edit an item                                  | Write | S5                                    |
+| Transition an item                            | Write | S6                                    |
+| Assign or transfer an owner or foreman        | Write | The assign table                      |
+| Start an agent on an item                     | Write | The assign table                      |
+| Append a note                                 | Write | N3                                    |
+| Add a reference                               | Write | R6                                    |
+| Remove a reference                            | Write | R6                                    |
+| Ask a question                                | Write | Any member, agents, chat agents       |
+| Answer a question                             | Write | Q6                                    |
+| Reply in a thread                             | Write | Q6                                    |
+| Withdraw a question                           | Write | Q8                                    |
+| Mark a thread read                            | Write | The sender and the target             |
+| Decide                                        | Write | The Driver                            |
+| Transfer the Driver seat                      | Write | The Driver, an Owner                  |
+| Give or take the Driver grant                 | Write | An Owner                              |
 
 ## User stories
 
 ### Spine
 
-1. As a task owner, I mark my task done when its definition of done holds. Accept: the transition succeeds while its story and siblings stay Open, and the story's rollup rises by one.
-2. As a foreman, I close my story when its outcome holds. Accept: the story reads Done, Met. Its Open tasks read Done, Dropped with "story closed". The rollup excludes them.
-3. As a member, I create an epic. Accept: tumpel refuses it without an end condition or with a past review date. Past its review date, the epic shows "past review date".
+1. As a member, I create a task with no owner. Accept: it reads Open, shows needs an owner, and an Assign an owner entry joins the decision queue. Assigning an owner removes the badge and the entry.
+2. As a task owner, I mark my task Done, Met. Accept: it succeeds while its story and siblings stay Open, and the story's rollup rises by one.
+3. As a foreman, I close my story with two tasks Open. Accept: the story reads Done, Met. Both tasks stay Open with their owners, on the board and in the story's rollup.
+4. As a member, I pause a story's foreman's subscription. Accept: the story shows needs a director and an Assign a foreman entry joins the queue. Resuming the subscription removes both.
+5. As a member, I create an epic. Accept: tumpel refuses it with no end condition or with a past review date.
+
+### Stall
+
+6. As an agent, I ask a question about my task and keep adding notes. Accept: 60 minutes after asking, the task shows "waiting on a question", aged from the question, and the badge stays after each note. An answer clears it within one minute.
+7. As a viewer, I watch an epic pass its review date while it has a 2-hour-old open question from its owner. Accept: the badge shows "waiting on a question".
 
 ### Projects
 
-4. As a member, I make "my week" and add two stories and an epic. Accept: the lane shows them and every descendant. Adding a task already under the epic changes nothing. Removing that task is refused and names the epic.
-5. As a member, I see one epic in two lanes. Accept: its state, stall and questions match in both lanes. Each lane counts it in its own counters. Each card names the other project.
-6. As a member, I archive a project. Accept: the lane leaves the board, and every item keeps its state and other projects.
+8. As a member, I make "my week" and add two stories and an epic. Accept: the lane shows them and every descendant. Adding a task already under the epic changes nothing. Removing that task is refused and names the epic.
+9. As a member, I see a stalled epic in two lanes. Accept: its state, badge and questions match in both lanes, and each lane's stalled counter includes it at the epic level.
+10. As a member, I archive a project, then a task joins one of its stories. Accept: the lane leaves the board, every item keeps its state, and the archived project's rollup includes the new task.
 
 ### Driver seat and decisions
 
-7. As the Driver, I transfer the seat to a chat agent with the Driver grant. Accept: my next Decide fails and names the new holder. The chat agent's Decide succeeds.
-8. As the Driver, I decide a question. Accept: the asker gets the answer as a turn, the item gets one Decision note, and the question leaves the queue. Repeating the call adds nothing.
-9. As the Driver, I decide while recall is down. Accept: the question stays, marked Deciding, with the note on the item. A retry posts the answer once and adds no second note.
+11. As the Driver, I transfer the seat to a chat agent with the Driver grant. Accept: my next Decide is refused and names the new holder. The chat agent's Decide succeeds.
+12. As an Owner, I take the Driver grant from the holder. Accept: the seat moves to the earliest-joined Owner with the grant, and the old holder's next Decision note is refused.
+13. As the Driver, I decide. Accept: the asker gets the answer as one turn, the item gets one Decision note, and the entry leaves the queue. Repeating the call adds nothing.
+14. As the Driver, I decide, recall posts the answer, and the note fails. Accept: the entry stays in its place, marked Deciding, with the order of the queue unchanged. A retry with different text is refused. A retry with the same text, by me or a new holder, adds the note once and the entry leaves.
+15. As a member, I leave the tenant with a subjectless question addressed to me. Accept: the question reads withdrawn, and the queue holds no entry for it.
 
-### Questions and stalls
+### Questions
 
-10. As an agent, I ask the owner of my parent story. Accept: the question shows in the foreman's To me and as a badge on my task. After the stall window, my task shows "waiting on a question" with its age.
-11. As an agent, I get an answer. Accept: it arrives as my next turn once, even when the delivery repeats.
-12. As a member, I answer a thread addressed to someone else. Accept: tumpel refuses, and I can reply only when I am the sender.
+16. As an agent, I get an answer and the delivery repeats. Accept: I get one turn.
+17. As a member, I answer a thread addressed to someone else. Accept: tumpel refuses.
+18. As an asker, my answered thread gets a reply. Accept: it sits in To me until I open it, then in Answered.
 
-### Notes and references
+### Notes, briefs and references
 
-13. As a supervisor, I add a Supervisor note to an epic. Accept: every brief under that epic includes it, and no child timeline copies it.
-14. As anyone, I try to edit a note. Accept: no operation does it.
-15. As an owner, I link my task to a GitHub issue as implements. Accept: when the issue closes as completed, the card shows "1 of 1 implemented" and "ready to close". The task stays Open.
+19. As a foreman, I add a Supervisor note to my story. Accept: each task's brief includes it under the story, no task timeline holds it, and a session started on a task gets the same brief text that Read a brief returns.
+20. As the Driver, I append a Decision note, then a Decision note that corrects it. Accept: the timeline and the brief show both, each with its kind, author and time.
+21. As an owner, I link my task to a GitHub issue as implements. Accept: the card shows "0 of 1 implemented". When the issue closes as completed, it shows "1 of 1 implemented" and "ready to close", and the task stays Open. Linking a file as implements is refused.
+22. As a member, I start an agent on a task I neither own nor direct, under a parent I neither own nor direct, without the seat. Accept: tumpel refuses, no session starts, and the owner stays.
+23. As an epic owner agent, I mark another owner's task under my epic Done. Accept: tumpel refuses, and the task keeps its state.
 
 ### Parity
 
-16. As a chat agent, I run every action of the board, drill-down, inbox and decision queue through MCP. Accept: each row of the parity table has a tool, and each tool enforces the same grants as the dashboard.
+24. As a tester, I run each intent in this doc, with the inputs the views use, once through the API the dashboard calls and once through MCP, with the same caller. Accept: both give the same result, or the same refusal with the same rule named.
 
 ## Non-goals
 
@@ -292,26 +342,5 @@ The board's counters, filters and level control reuse List projects and List ite
 3. Storing questions, answers or replies in tumpel. They live in recall.
 4. Editing or deleting a note.
 5. Renaming, re-dating or unarchiving a project.
-6. Saved views as items. A theme without an end is a board filter.
-
-## FAQ
-
-### Can an agent hold the Driver seat?
-
-A chat agent with the Driver grant can. An agent session in a box never can (D2).
-
-### Does closing every task close the story?
-
-No. The director closes a story when its outcome holds (S7).
-
-### Does a closed GitHub issue close the task that implements it?
-
-It shows "ready to close". The owner transitions (R2).
-
-### What happens to a question nobody answers?
-
-It stays open, and its item stalls with "waiting on a question" (Q7, Q10).
-
-### Why can a project not own an item?
-
-A project is a working set. Ownership sits with the owner, the director and the Driver (W1, D5).
+6. Saved views as items. A theme with no end is a board filter.
+7. A rule that drops unfinished children when a parent closes.
