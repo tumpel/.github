@@ -22,17 +22,15 @@
 <text x="56" y="170" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">agent-7  on  Add CSV endpoint</text>
 <text x="320" y="170" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="end">12 min</text>
 <text x="56" y="192" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Totals row in ISO 8601 too?</text>
+<rect x="240" y="194" width="73.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="276.8" y="208" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">New reply</text>
 <rect x="32" y="216" width="300" height="72" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
 <circle cx="44" cy="238" r="4" fill="#222222" stroke="#222222" stroke-width="1.5"/>
 <text x="56" y="242" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">foreman-1  on  Usage view</text>
 <text x="320" y="242" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="end">2 h</text>
 <text x="56" y="264" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Group usage by host or by label?</text>
-<rect x="32" y="288" width="300" height="72" rx="0" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
-<text x="56" y="314" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">agent-4  on  Name the file</text>
-<text x="320" y="314" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="end">1 d</text>
-<text x="56" y="336" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Thanks, done.</text>
 <line x1="340" y1="100" x2="340" y2="790" stroke="#dddddd" stroke-width="1"/>
-<text x="352" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#222222" text-anchor="start">Totals row in ISO 8601 too?</text>
+<text x="352" y="128" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#222222" text-anchor="start">Which date format goes in the CSV?</text>
 <text x="352" y="148" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">agent-7 asks ana, on task Add CSV endpoint</text>
 <rect x="800" y="112" width="104" height="32" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
 <text x="852.0" y="133.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Open item</text>
@@ -42,9 +40,11 @@
 <rect x="472" y="248" width="430" height="64" rx="8" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
 <text x="484" y="268" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Answer  ana, Dec 3 10:20</text>
 <text x="484" y="290" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">ISO 8601, as the decision log says.</text>
-<rect x="352" y="324" width="430" height="64" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1"/>
-<text x="364" y="344" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Reply  agent-7, 12 min ago</text>
-<text x="364" y="366" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Does that cover the totals row too?</text>
+<line x1="352" y1="330" x2="902" y2="330" stroke="#222222" stroke-width="1"/>
+<text x="627" y="326" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" text-anchor="middle">New</text>
+<rect x="352" y="340" width="430" height="64" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="364" y="360" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">Reply  agent-7, 12 min ago</text>
+<text x="364" y="382" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Does that cover the totals row too?</text>
 <rect x="352" y="640" width="550" height="96" rx="4" fill="#ffffff" stroke="#555555" stroke-width="2.5"/>
 <text x="364" y="664" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#888888" text-anchor="start">Reply to agent-7</text>
 <rect x="812" y="694" width="80" height="32" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
@@ -56,28 +56,31 @@
 <text x="26" y="170" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
 <circle cx="900" cy="104" r="10" fill="#222222"/>
 <text x="900" y="108" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
-<circle cx="918" cy="300" r="10" fill="#222222"/>
-<text x="918" y="304" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<circle cx="918" cy="336" r="10" fill="#222222"/>
+<text x="918" y="340" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
 <circle cx="918" cy="690" r="10" fill="#222222"/>
 <text x="918" y="694" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
 <text x="950" y="68" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Notes</text>
 <circle cx="950" cy="96" r="10" fill="#222222"/>
 <text x="950" y="100" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
-<text x="970" y="100" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">To me: open threads whose target is you.</text>
-<text x="970" y="118" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">From me: threads you sent.</text>
-<circle cx="950" cy="154" r="10" fill="#222222"/>
-<text x="950" y="158" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
-<text x="970" y="158" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Dot: unread. Newest first. Each row</text>
-<text x="970" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">names the sender and the item.</text>
-<circle cx="950" cy="212" r="10" fill="#222222"/>
-<text x="950" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
-<text x="970" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Open item goes to the drill-down.</text>
-<circle cx="950" cy="252" r="10" fill="#222222"/>
-<text x="950" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
-<text x="970" y="256" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">A thread: one question, its answer,</text>
-<text x="970" y="274" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">then replies, oldest first. Live.</text>
-<circle cx="950" cy="310" r="10" fill="#222222"/>
-<text x="950" y="314" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
-<text x="970" y="314" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">An unanswered thread shows Answer here;</text>
-<text x="970" y="332" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">an answered one shows Reply.</text>
+<text x="970" y="100" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">To me: threads whose target is you.</text>
+<text x="970" y="118" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">From me: threads you sent. Answered:</text>
+<text x="970" y="136" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">answered threads with no new message.</text>
+<circle cx="950" cy="172" r="10" fill="#222222"/>
+<text x="950" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="970" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Newest first. Dot: unread. An answered</text>
+<text x="970" y="194" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">thread with a fresh reply returns to</text>
+<text x="970" y="212" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">To me with New reply.</text>
+<circle cx="950" cy="248" r="10" fill="#222222"/>
+<text x="950" y="252" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="970" y="252" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Open item goes to the drill-down.</text>
+<circle cx="950" cy="288" r="10" fill="#222222"/>
+<text x="950" y="292" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="970" y="292" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Question, answer, replies, oldest first.</text>
+<text x="970" y="310" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">A rule marks the first unread message.</text>
+<circle cx="950" cy="346" r="10" fill="#222222"/>
+<text x="950" y="350" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="970" y="350" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">The target sees Answer until it answers,</text>
+<text x="970" y="368" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">then Reply. The sender sees the waiting</text>
+<text x="970" y="386" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">line until the answer lands.</text>
 </svg>

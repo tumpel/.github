@@ -2,23 +2,26 @@
 
 ## Summary
 
-The board is the main view of the dashboard's project-management layer. It shows one swim lane per project. Each lane holds cards for the epics, stories or tasks in that project, sorted by state. A card names its owner and shows a badge when the item stalls or waits on a question. Tapping a card opens the item. That view shows its notes, its references with their live state, and its transitions. Two more views sit beside the board. The question inbox holds the threads that wait on the reader. The decision queue holds the questions that wait on the Driver. Every control in these views calls an API operation that an MCP client can call too.
+The board is the main view of the dashboard's project-management layer. It shows one swim lane per project. Each lane holds cards for the epics, stories or tasks in that project, sorted by state. A card names its owner and shows a badge when the item stalls or waits on a question. Opening a card shows the item with its notes, its references and its transitions. Two more views sit beside the board. The question inbox holds the threads that wait on the reader. The decision queue holds the questions that wait on the Driver. Each control's operation is listed in the appendix.
 
 ## Scope
 
-This doc owns layout and interaction. [pm-layer-product.md](pm-layer-product.md) owns behaviour and vocabulary. That covers the spine, the states and the stall rule. It also covers the note kinds, the reference types and the operation names. Each Actions table names its operation by intent, and the product doc gives the name. Sign-in, errors, URLs and live reads follow [Dashboard requirements](dashboard.md). Live updates arrive on the dashboard event stream ([RFC: Events](RFC-TUM-Events.md)).
+This doc owns layout and interaction. The [product doc](pm-layer-product.md) owns behaviour and vocabulary. Each rule below lives there:
 
-The design takes these points as given:
+1. Spine kinds, their states and the transitions each kind takes.
+2. When an item counts as stalled.
+3. Who can answer a question, and who can reply.
+4. Decide as one operation, its role gate and its retry.
+5. Driver grants and seat transfer.
+6. Note kinds, reference types and the reference rollup.
+7. Which values a shared item carries into every project.
+8. The operation names behind each intent.
 
-1. A task has one owner and one definition of done. Each story has a foreman. A project is a time-scoped working set that owns nothing, and its rollup is derived. An epic can sit in more than one project.
-2. Questions, answers and replies live in Recall. Tumpel shows them.
-3. Notes append only, and every note carries a kind. Transitions are separate from notes.
-4. A reference has a type and shows the state of its target.
-5. The Driver seat moves between people and chat agents. Driver actions need a role grant.
+Sign-in, URLs, the error pattern and live reads follow [Dashboard requirements](dashboard.md). Live updates arrive on the dashboard event stream ([RFC: Events](RFC-TUM-Events.md)).
 
 ## Layout
 
-A screen under 640 px gets the phone layout, as in [Repository picker](repository-picker.md). The phone puts Board, Inbox and Decisions in a bottom tab bar. A wide screen puts them in the top bar. Each tab shows its open count. The header chip names the Driver.
+A screen under 640 px gets the phone layout, as in [Repository picker](repository-picker.md). Board, Inbox and Decisions sit in a bottom tab bar on a phone and in the top bar on a wide screen. Each tab shows its open count. The header chip names the Driver.
 
 ## Board
 
@@ -26,47 +29,47 @@ A screen under 640 px gets the phone layout, as in [Repository picker](repositor
 
 ![Board, phone](product/pm-board-phone.svg)
 
-A lane shows the project's name, its dates, a rollup bar and counts of stalled items and open questions. A count works as a filter. The level control picks the card kind: epics, stories or tasks. Each card shows its kind, title, parent, owner and its own rollup. An epic in two projects shows a card in both lanes. Each card names the other project. On a phone the lanes stack, the lane header sticks while its cards scroll, and Done folds into one row.
+The level control picks the card kind: epics, stories or tasks. Stalled only and Open questions filter every lane. A lane shows the project's name, dates, rollup bar and counts, and each count sets the same filter. Each card shows kind, title, parent, owner, rollup, stall badge and open questions. A shared item shows the same values in each lane and names the other project. On a phone the lanes stack, each lane header sticks while its cards scroll, and Done folds into one row. New project sits in the header at both widths.
 
-| Action                         | Operation (intent)               |
-| ------------------------------ | -------------------------------- |
-| Open the board                 | List projects with their rollups |
-| Filter by stalled or questions | The same list, with a filter     |
-| New project                    | Create a project                 |
-| Archive a project              | Archive a project                |
-| Open a card                    | Get an item                      |
+## Project membership
+
+![Add work and references, wide screen](product/pm-edit-desktop.svg)
+
+![Add work and references, phone](product/pm-edit-phone.svg)
+
+The lane menu holds Add work and Archive. Add work opens a picker that searches epics, stories and tasks. Each result names the projects that already hold it. A card menu, or a long press on a phone, holds Remove from this project. The drill-down shows the same membership as chips: x removes the item and Add to project opens the picker.
 
 ## Drill-down
 
-![Drill-down, wide screen](product/pm-drill-desktop.svg)
+![Task, wide screen](product/pm-drill-desktop.svg)
 
-![Drill-down, phone](product/pm-drill-phone.svg)
+![Task, phone](product/pm-drill-phone.svg)
 
-The breadcrumb runs project, epic, story, task. A wide screen adds a tree of the epic, with the rollup or state on each row. The header shows kind, state, the stall badge, owner and the definition of done. Transitions are buttons above the notes. Mark blocked asks for a reason. The timeline lists notes and transitions, newest first, each with its kind, and chips filter it by kind. The References column groups links by type, and each link shows its target's state. On a phone, Notes, References and Questions are tabs, and the note composer sits above the tab bar.
+![Story on a desktop](product/pm-drill-story-desktop.svg)
 
-| Action                      | Operation (intent) |
-| --------------------------- | ------------------ |
-| Mark done, Mark blocked     | Transition an item |
-| Add a note, with its kind   | Append a note      |
-| Add a reference             | Add a reference    |
-| Remove a reference          | Remove a reference |
-| Ask a question on this item | Ask a question     |
-| Open a parent or child      | Get an item        |
+![Story, phone](product/pm-drill-story-phone.svg)
+
+![Epic at full width](product/pm-drill-epic-desktop.svg)
+
+![Epic, phone](product/pm-drill-epic-phone.svg)
+
+Every level uses one layout. The header shows kind, state, stall badge, owner or foreman, project chips and the level's own text: the definition of done, the outcome the story closes on, or the epic's end condition. Transition buttons sit under it. A story lists its tasks, and an epic lists its stories, each row with owner, state and stall badge. A row opens that child. On a phone, story and epic open on that list, and a task opens on Notes.
+
+The first breadcrumb is the lane the reader came from, kept in `?project=`. From Inbox or a link without `?project=`, it reads Projects and lists each project that holds the item. Back on a phone returns to the lane, or to the board.
+
+The timeline lists notes and transitions, newest first, each with its kind. The note composer shows its kind picker beside Add at both widths. References group by type, each with its target's live state and Remove. Add reference asks for the type, then the target. The reference rollup shows as one line at the top of the References column.
 
 ## Question inbox
 
 ![Question inbox, wide screen](product/pm-inbox-desktop.svg)
 
-![Answering a question, phone](product/pm-inbox-phone.svg)
+![Inbox list, phone](product/pm-inbox-list-phone.svg)
 
-To me lists open threads whose target is the reader. From me lists the threads the reader sent. Each row names the sender, the item and the age. A thread shows the question, the answer, then replies, oldest first. While the thread has no answer, the composer reads Answer and takes focus. After the answer, it reads Reply. On a phone a thread fills the screen.
+![Answering, phone](product/pm-inbox-phone.svg)
 
-| Action         | Operation (intent)          |
-| -------------- | --------------------------- |
-| Open the inbox | List questions for a target |
-| Answer         | Answer a question           |
-| Reply          | Reply in a thread           |
-| Open item      | Get an item                 |
+![Waiting as the sender, phone](product/pm-inbox-waiting-phone.svg)
+
+To me, From me and Answered split the list, newest first, with a dot on unread threads. A thread shows the question, the answer, then replies, oldest first. The target of an unanswered question sees the Answer composer, with focus. Everyone else sees Reply, or a waiting line naming the target. A fresh reply on an answered thread returns it to To me with New reply, and a rule marks the first unread message. On a phone the list and each thread are full screens.
 
 ## Decision queue
 
@@ -74,14 +77,7 @@ To me lists open threads whose target is the reader. From me lists the threads t
 
 ![Deciding, phone](product/pm-decisions-phone.svg)
 
-The queue holds the questions addressed to the Driver seat, oldest first. The oldest one opens expanded, with its asker, its item and its references. The Driver types a decision and picks Decide. Decide answers the asker and appends a decision note to the item. Reply asks back and keeps the question in the queue. A reader without the Driver grant sees the same queue read-only, with the Driver's name.
-
-| Action         | Operation (intent)                             |
-| -------------- | ---------------------------------------------- |
-| Open the queue | List questions for the Driver seat             |
-| Decide         | Answer a question, then append a decision note |
-| Reply          | Reply in a thread                              |
-| Transfer seat  | Transfer the Driver seat                       |
+The queue lists the questions sent to the Driver seat, oldest first, with the oldest expanded. It shows the asker, the item and the linked references with their live state, at both widths. Decide sends one call and reads Deciding while it runs. On success the next decision opens. On a Problem the text stays, the Problem shows above Decide, and Decide sends it again. Reply keeps the question in the queue. The history sits in a fold under the queue. A reader without the grant sees the queue read-only, with the Driver's name.
 
 ## States
 
@@ -89,33 +85,73 @@ The queue holds the questions addressed to the Driver seat, oldest first. The ol
 
 ![Board states, phone](product/pm-states-phone.svg)
 
-1. Empty: the board says what a project is and shows New project. An empty inbox reads "No open questions".
-2. Loading: skeleton lanes hold the layout with `aria-busy`. The filters and New project work at once.
-3. Error: the view shows the Problem's title, detail and fix, with Try again and Report an issue, as [Dashboard requirements](dashboard.md) states.
-4. Stalled: Stalled only sorts the oldest stall first. Each card names when it last moved. It carries Ask the owner and Add a supervisor note.
+![Other views, wide screen](product/pm-view-states-desktop.svg)
+
+![Other views, phone](product/pm-view-states-phone.svg)
+
+Every view follows the error pattern in [Dashboard requirements](dashboard.md), Errors and signed-out state.
+
+| View       | Empty                                 | Loading: what works                 | Try again reads                  |
+| ---------- | ------------------------------------- | ----------------------------------- | -------------------------------- |
+| Board      | What a project is, and New project    | Level control, filters, New project | The board, same level and filter |
+| Drill-down | No notes yet, the composer works      | Breadcrumb, Back, tab bar           | The item                         |
+| Inbox      | No open questions for you             | The box control, tab bar            | The list for that box            |
+| Decisions  | No decisions waiting, and the history | Transfer seat, tab bar              | The queue                        |
+
+Stalled only keeps the level and the lanes, and sorts the oldest stall first. Each card names when it last moved. Each card carries Ask its owner and Add a supervisor note, which open the composers with the item and the target or kind filled in.
 
 ## URL
 
-The board sits at `/t/<tenantId>/board`, with `?level=` and `?filter=` in the query. An item sits at `/t/<tenantId>/items/<itemId>`. The inbox sits at `/t/<tenantId>/inbox/<questionId>`, and the queue at `/t/<tenantId>/decisions`.
-
-## Open questions
-
-1. Is a decision a question sent to the Driver seat? The queue layout assumes so.
-2. Which grant lets a person or chat agent take the Driver seat?
+The board sits at `/t/<tenantId>/board`, with `?level=` and `?filter=`. An item sits at `/t/<tenantId>/items/<itemId>`, with `?project=` when opened from a lane. The inbox list sits at `/t/<tenantId>/inbox?box=to-me`, `from-me` or `answered`, and a thread at `/t/<tenantId>/inbox/<questionId>`. The queue sits at `/t/<tenantId>/decisions`.
 
 ## FAQ
 
-**Why are states the columns and projects the rows?** A row per project keeps each working set together. State columns put stalled and blocked work in one place across projects.
+**Why are states the columns and projects the rows?** A row per project keeps each working set together. State columns put stalled and blocked work side by side across projects.
 
-**Can an agent do what the board does?** Yes. Every action above is an API operation and an MCP tool.
+**Why does Stalled only keep the lanes?** The reader keeps the project context and the level while acting on a stall.
 
-**Can someone fix a wrong note?** Yes, with a new note that corrects it. Notes append only.
+## Appendix of controls and operations
+
+Each intent is one API operation and one MCP tool, named in the product doc.
+
+| View       | Control                                    | Operation (intent)                         |
+| ---------- | ------------------------------------------ | ------------------------------------------ |
+| Board      | Open the board, level control              | List projects with cards at a level        |
+| Board      | Lane counts, Stalled only, Open questions  | The same list, with a filter               |
+| Board      | New project                                | Create a project                           |
+| Board      | Archive                                    | Archive a project                          |
+| Board      | Add work, Add to project                   | Search items; add an item to a project     |
+| Board      | Remove from this project, chip x           | Remove an item from a project              |
+| Board      | Ask its owner                              | Ask a question, with item and owner set    |
+| Board      | Add a supervisor note                      | Append a note, with item and kind set      |
+| Drill-down | Open an item, breadcrumb, tree, child rows | Get an item with its children              |
+| Drill-down | Projects crumb                             | List projects that hold an item            |
+| Drill-down | Mark done, Mark blocked                    | Transition an item                         |
+| Drill-down | Timeline and kind chips                    | List notes and transitions of an item      |
+| Drill-down | Add a note                                 | Append a note                              |
+| Drill-down | References column                          | List references with target state          |
+| Drill-down | Add reference, target search               | Search targets; add a reference            |
+| Drill-down | Remove                                     | Remove a reference                         |
+| Drill-down | Questions tab, Ask a question              | List questions on an item; ask a question  |
+| Inbox      | To me, From me, Answered                   | List questions for a box                   |
+| Inbox      | Open a thread                              | Get a thread                               |
+| Inbox      | Answer                                     | Answer a question                          |
+| Inbox      | Reply                                      | Reply in a thread                          |
+| Inbox      | Opening an unread thread                   | Mark a thread read                         |
+| Decisions  | Open the queue                             | List questions for the Driver seat         |
+| Decisions  | Decide                                     | Decide                                     |
+| Decisions  | Reply                                      | Reply in a thread                          |
+| Decisions  | History fold                               | List decisions                             |
+| Decisions  | Transfer seat                              | List seat candidates; transfer the seat    |
+| Every view | Try again                                  | The read that failed, per the States table |
+| Every view | Report an issue                            | The dashboard's report link                |
+| Every view | Tab counts, live badges                    | The dashboard event stream                 |
 
 ## Appendix of terms
 
-| Term        | Meaning                                                 |
-| ----------- | ------------------------------------------------------- |
-| Swim lane   | One row of the board, holding one project's cards       |
-| Rollup      | Done tasks out of all tasks under an item               |
-| Stall badge | The mark a card gets when the stall rule fires          |
-| Driver seat | The role that owns the portfolio and the decision queue |
+| Term        | Meaning                                                                                      |
+| ----------- | -------------------------------------------------------------------------------------------- |
+| Swim lane   | One row of the board, holding one project's cards                                            |
+| Rollup bar  | The derived progress of an item or a project                                                 |
+| Stall badge | The mark a card gets when the stall rule fires                                               |
+| Driver seat | The seat that owns the portfolio and the decision queue ([product doc](pm-layer-product.md)) |

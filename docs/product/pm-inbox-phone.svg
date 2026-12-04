@@ -37,10 +37,10 @@
 <text x="450" y="158" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">The question with its sender and age.</text>
 <circle cx="430" cy="194" r="10" fill="#222222"/>
 <text x="430" y="198" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
-<text x="450" y="198" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Unanswered: the composer is Answer and</text>
-<text x="450" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">takes focus; the keyboard opens.</text>
+<text x="450" y="198" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">The target of an unanswered question</text>
+<text x="450" y="216" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">gets the Answer composer with focus.</text>
 <circle cx="430" cy="252" r="10" fill="#222222"/>
 <text x="430" y="256" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
-<text x="450" y="256" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Sending turns the thread to Answered.</text>
-<text x="450" y="274" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Later messages are Replies.</text>
+<text x="450" y="256" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Sending moves the thread to Answered.</text>
+<text x="450" y="274" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Later messages are replies.</text>
 </svg>

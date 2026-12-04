@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="746" height="1172" viewBox="0 0 746 1172">
+<title>Drill-down, inbox and decisions: empty, loading, error, phone</title>
+<rect x="0" y="0" width="746" height="1172" fill="#ffffff"/>
+<text x="20" y="32" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#222222" text-anchor="start">Drill-down, inbox and decisions: empty, loading, error, phone</text>
+<text x="231.0" y="64" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">Empty</text>
+<text x="423.0" y="64" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">Loading</text>
+<text x="615.0" y="64" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">Error</text>
+<text x="20" y="242.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Drill-down</text>
+<g transform="translate(150.0 80.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="52" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">&lt;  Tenant downloads invoices</text>
+<text x="20" y="112" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Add CSV endpoint</text>
+<rect x="20" y="128" width="110" height="36" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="75.0" y="151.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Mark done</text>
+<rect x="138" y="128" width="120" height="36" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="198.0" y="151.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Mark blocked</text>
+<text x="180.0" y="252" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222222" text-anchor="middle">No notes yet</text>
+<text x="180.0" y="276" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="middle">Add the first note below.</text>
+<rect x="20" y="610" width="320" height="50" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="32" y="640" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#888888" text-anchor="start">Add a note</text>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+</g>
+<g transform="translate(342.0 80.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="52" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">&lt;  Tenant downloads invoices</text>
+<rect x="20" y="122" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="212" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="302" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="392" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+</g>
+<g transform="translate(534.0 80.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="52" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">&lt;  Tenant downloads invoices</text>
+<rect x="20" y="122" width="320" height="150" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="32" y="150" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222222" text-anchor="start">The item did not load</text>
+<text x="32" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">Tumpel did not answer. Check your</text>
+<text x="32" y="196" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">connection, then try again.</text>
+<rect x="32" y="216" width="120" height="40" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="92.0" y="241.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Try again</text>
+<text x="170" y="241" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#555555" text-anchor="start">Report an issue</text>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+</g>
+<text x="20" y="606.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Inbox</text>
+<g transform="translate(150.0 444.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="56" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Inbox</text>
+<rect x="20.0" y="72" width="106.66666666666667" height="30" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="73.33333333333334" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">To me</text>
+<rect x="126.66666666666667" y="72" width="106.66666666666667" height="30" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">From me</text>
+<rect x="233.33333333333334" y="72" width="106.66666666666667" height="30" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="286.6666666666667" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Answered</text>
+<text x="180.0" y="182" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222222" text-anchor="middle">No open questions for you</text>
+<text x="180.0" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="middle">Questions sent to you land here.</text>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+</g>
+<g transform="translate(342.0 444.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="56" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Inbox</text>
+<rect x="20.0" y="72" width="106.66666666666667" height="30" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="73.33333333333334" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">To me</text>
+<rect x="126.66666666666667" y="72" width="106.66666666666667" height="30" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">From me</text>
+<rect x="233.33333333333334" y="72" width="106.66666666666667" height="30" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="286.6666666666667" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Answered</text>
+<rect x="20" y="122" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="212" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="302" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="392" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+</g>
+<g transform="translate(534.0 444.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="56" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Inbox</text>
+<rect x="20.0" y="72" width="106.66666666666667" height="30" rx="0" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="73.33333333333334" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">To me</text>
+<rect x="126.66666666666667" y="72" width="106.66666666666667" height="30" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="180.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">From me</text>
+<rect x="233.33333333333334" y="72" width="106.66666666666667" height="30" rx="0" fill="#ffffff" stroke="#555555" stroke-width="1"/>
+<text x="286.6666666666667" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Answered</text>
+<rect x="20" y="122" width="320" height="150" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="32" y="150" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222222" text-anchor="start">The questions did not load</text>
+<text x="32" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">Tumpel did not answer. Check your</text>
+<text x="32" y="196" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">connection, then try again.</text>
+<rect x="32" y="216" width="120" height="40" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="92.0" y="241.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Try again</text>
+<text x="170" y="241" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#555555" text-anchor="start">Report an issue</text>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+</g>
+<text x="20" y="970.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
+<g transform="translate(150.0 808.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="56" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
+<rect x="210" y="34" width="130" height="30" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="275.0" y="54.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer seat</text>
+<text x="180.0" y="182" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222222" text-anchor="middle">No decisions waiting</text>
+<text x="180.0" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="middle">Decided this week (3)  &gt;</text>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  2</text>
+</g>
+<g transform="translate(342.0 808.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="56" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
+<rect x="210" y="34" width="130" height="30" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="275.0" y="54.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer seat</text>
+<rect x="20" y="122" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="212" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="302" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="20" y="392" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  2</text>
+</g>
+<g transform="translate(534.0 808.0) scale(0.45)">
+<rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+<rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
+<text x="20" y="56" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
+<rect x="210" y="34" width="130" height="30" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="275.0" y="54.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer seat</text>
+<rect x="20" y="122" width="320" height="150" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="32" y="150" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222222" text-anchor="start">The decisions did not load</text>
+<text x="32" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">Tumpel did not answer. Check your</text>
+<text x="32" y="196" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">connection, then try again.</text>
+<rect x="32" y="216" width="120" height="40" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="92.0" y="241.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Try again</text>
+<text x="170" y="241" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#555555" text-anchor="start">Report an issue</text>
+<line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
+<text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  2</text>
+</g>
+</svg>
