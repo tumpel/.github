@@ -149,7 +149,7 @@ D7: The queue lists entries oldest first by the time each entered. Entries with 
 
 D8: Tumpel accepts a question to the Driver seat only when its subject is an item.
 
-D9: Decide is one operation on a question entry. It posts the answer to the asker and appends a Decision note with the same text to the subject item.
+D9: Decide is one operation on a question entry, and it relies on recall accepting one answer per question (recall change 4). It posts the answer to the asker and appends a Decision note with the same text to the subject item.
 
 D10: The first accepted Decide binds its text and author to the question before either half is written. A later or concurrent Decide with the same text returns that decision and writes only a missing half. A Decide with different text is refused and shows the bound text. A new holder after a transfer finishes a bound decision with the bound text, and the note keeps the original author.
 
@@ -163,9 +163,9 @@ D14: A reader without the seat sees the queue read-only, with the holder's name.
 
 ## Questions
 
-Q1: Questions, answers and replies live in recall and follow its [question and answer design](https://github.com/mvhenten/recall/blob/85306a932c2d83ae07a52775b567bd2fe0134962/README.md#questions-and-answer-webhooks): one question, at most one answer, then replies, in one thread. Tumpel posts and reads them through recall. Tumpel stores no thread.
+Q1: Questions, answers and replies live in recall and follow its [question and answer design](https://github.com/mvhenten/recall/blob/85306a932c2d83ae07a52775b567bd2fe0134962/README.md#questions-and-answer-webhooks): one question, at most one answer, then replies, in one thread. Tumpel posts and reads them through recall. Tumpel stores no thread. This layer ships only after recall makes the changes listed in [Recall dependencies](#recall-dependencies).
 
-Q2: Every message carries an envelope: sender, target, kind (question, answer or reply) and thread id. A sender or target is a member, an agent session, a chat agent or the Driver seat, each named by URI. A question can carry a subject URI, such as an item. No field names a tumpel internal, so another system that speaks the envelope can take part.
+Q2: Every message carries an envelope: sender, target, kind (question, answer or reply) and thread id. A sender or target is a member, an agent session, a chat agent or the Driver seat, each named by URI. A question can carry a subject URI, such as an item. No field names a tumpel internal, so another system that speaks the envelope can take part. A target and a question with no session depend on recall changes 1 and 2.
 
 Q3: A chat agent's message names its OAuth grant as sender, and readers see it as the client acting for its member. Tumpel sets every sender from the authenticated caller. The answering party is the sender of the answer.
 
@@ -173,11 +173,11 @@ Q4: Recall publishes `answer.posted` once per answer and signs it per [Standard 
 
 Q5: Any member, agent or chat agent asks. Ask the owner on an item targets its owner or foreman at the moment of asking.
 
-Q6: The target answers. For the Driver seat, the holder answers through Decide. The sender and the target reply. Everyone else in the tenant reads.
+Q6: The target answers, and a question takes one answer (recall changes 1 and 4). For the Driver seat, the holder answers through Decide. The sender and the target reply. Everyone else in the tenant reads.
 
 Q7: Tumpel sends the answer, and each later reply, to an asking agent session as its next turn, behind its running turn. The turn names the thread and the subject. Tumpel sends one turn per `webhook-id`.
 
-Q8: A question stays open until answered or withdrawn. Its sender withdraws it. Tumpel withdraws an agent's open questions when its session is archived, and a member's questions to and from that member when they leave the tenant. A withdrawn thread is final and never enters the decision queue.
+Q8: A question stays open until answered or withdrawn. Its sender withdraws it. Tumpel withdraws an agent's open questions when its session is archived, and a member's questions to and from that member when they leave the tenant. A withdrawn thread is final and never enters the decision queue. Withdrawal depends on recall change 3.
 
 Q9: Every thread a reader takes part in sits in one inbox list, checked in this order:
 
@@ -186,6 +186,15 @@ Q9: Every thread a reader takes part in sits in one inbox list, checked in this 
 3. Answered: every other thread.
 
 Opening a thread marks it read. An answered thread with an unread reply sits in To me until read, then in Answered.
+
+### Recall dependencies
+
+The pinned [recall inbox contract](https://github.com/mvhenten/recall/blob/85306a932c2d83ae07a52775b567bd2fe0134962/README.md#questions-and-answer-webhooks) requires a session id on every question, threads a reply by its parent message id, and has no target, withdrawal or single-answer operation. This doc requires these recall changes before the layer ships:
+
+1. A question carries a target: a member, an agent session, a chat agent or the Driver seat (Q2, Q5, Q6, Q9, D6).
+2. A question can come from a sender with no session, such as a member or a chat agent (Q2, Q5).
+3. The sender withdraws an open question, and recall marks the thread withdrawn and final (Q8).
+4. Recall accepts one answer per question and refuses a second, so Decide relies on the answer it posted (Q6, D9, D10, D11).
 
 ## Notes
 
