@@ -3,7 +3,7 @@
 | Field   | Value |
 | ------- | ----- |
 | Status  | Proposed |
-| Scope   | Part 1, the protocol: TypeSpec models, operations and problems for the spine, projects, the Driver seat, notes, briefs and references; the question and answer protocol with recall; role grants at the API and MCP boundary. Part 2 fills in control-plane storage, events and dashboard rendering |
+| Scope   | The protocol: TypeSpec models, operations and problems for the spine, projects, the Driver seat, notes, briefs and references; the question and answer protocol with recall; role grants at the API and MCP boundary. Control-plane storage, events and dashboard rendering |
 | Related | [Product behaviour](pm-layer-product.md), [Project-management views](pm-layer-ux.md), [RFC: Events](RFC-TUM-Events.md), [RFC: Foreman](RFC-TUM-Foreman.md), [RFC: Triggers](RFC-TUM-Triggers.md), [RFC: Connectors](RFC-TUM-Connectors.md), [RFC: Tenant API](RFC-TUM-TenantApi.md) |
 
 Storage follows [ADR-010](https://github.com/tumpel/control-plane/blob/main/doc/adr/010-bulk-data-out-of-the-database.md). The database holds metadata only, and bulk data lives in R2.
@@ -12,9 +12,9 @@ Storage follows [ADR-010](https://github.com/tumpel/control-plane/blob/main/doc/
 
 The layer is one set of TypeSpec operations in tumpel/protocol. The dashboard and the MCP server call them, and no client has an operation of its own. Every product rule is checked in the tenant Durable Object, in the transaction that commits the write, so a refusal reads the same on every surface.
 
-Items, projects, notes, references and the Driver seat live in the tenant database. Questions, answers and replies live in recall. Tumpel posts and reads them through recall's inbox, receives `answer.posted` and a new `reply.posted` as signed Standard Webhooks deliveries, and wakes an asking session through the existing queued-turn path. Decide binds its text in tumpel and locks the thread in recall before it writes either half, so neither a race nor a direct withdrawal can split a decision.
+Items, projects, references and the Driver seat live in the tenant database, and each item's notes and timeline live in R2. Questions, answers and replies live in recall. Tumpel posts and reads them through recall's inbox, receives `answer.posted` and a new `reply.posted` as signed Standard Webhooks deliveries, and wakes an asking session through the existing queued-turn path. Decide binds its text in tumpel and locks the thread in recall before it writes either half, so neither a race nor a direct withdrawal can split a decision.
 
-Product rules keep their ids from the product doc (S, T, W, D, Q, N, R, G). This spec numbers its own decisions P1 onward.
+Product rules keep their ids from the product doc (S, T, W, D, Q, N, R, G). This spec numbers its own decisions P1 onward. The views doc's phone rules are cited as phone rule P1 to P5.
 
 ## Sources and conventions
 
@@ -144,6 +144,7 @@ model ItemCard {
   openQuestions: int32;      // on the item and its descendants (S12)
   stalledDescendants: int32;
   lastMovementAt: offsetDateTime;
+  nextStall: NextStall;      // when the next T1 row starts to hold (P37)
   references: ReferenceRollup;
   memberships: ProjectMembership[];
 }
@@ -445,11 +446,143 @@ Existing codes cover the rest: `Forbidden` for every other actor rule (P9), `Inv
 
 ## Control-plane storage and events
 
-Part 2 fills this section: the tenant tables, the binding and read-marker records, the delivery dedupe, live reference state, the event catalogue and its append points, the seat moves of D4, the withdrawals of Q8, and the stall timing of T3.
+### Tables
+
+P32: Numbered migrations in `migrations/tenant` add these tables to the tenant database ([Data modeling](https://github.com/tumpel/control-plane/blob/main/rules/data-modeling.md)). Every column is `NOT NULL`. Each kind of record gets its own table, and a state that would need a null gets its own table instead. A party is stored as its P4 URI, which is a stable id for a member, a session, a chat agent and the seat alike. Mutable rows carry `updated_at` and take a conditional update on it (rule 9).
+
+| Table | Columns beyond timestamps | Integrity |
+| ----- | ------------------------- | --------- |
+| `items` | `item_id`, `title`, `state`, `item_version`, `last_movement_at` | `CHECK (state IN ('Open','Blocked','DoneMet','DoneDropped'))` |
+| `tasks` | `item_id`, `definition_of_done`, `parent_item_id` | PK and FK to `items`. A trigger refuses a `parent_item_id` that is not in `stories` or `epics` (S1) |
+| `stories` | `item_id`, `outcome` | PK and FK to `items` |
+| `epics` | `item_id`, `end_condition`, `review_at` | PK and FK to `items` |
+| `stories_under_epics` | `story_item_id`, `epic_item_id` | PK on the story. No row means a top-level story |
+| `item_state_reasons` | `item_id`, `reason` | PK and FK. A trigger keeps a row present exactly while the state is `Blocked` or `DoneDropped` |
+| `item_member_owners` | `item_id`, `principal_id` | PK on the item. FK to `tasks` or `epics` through a trigger |
+| `item_session_owners` | `item_id`, `session_id` | PK on the item, FK to `sessions`. A trigger refuses a row when `item_member_owners` holds the item (S2) |
+| `story_foremen` | `item_id`, `session_id` | PK and FK to `stories`, FK to `sessions` |
+| `projects` | `project_id`, `name`, `starts_at`, `ends_at`, `state` | `CHECK (state IN ('Open','Archived'))`, `CHECK (ends_at >= starts_at)` |
+| `project_items` | `project_id`, `item_id` | Junction of ids, PK on both (rule 7). Direct members only |
+| `item_references` | `reference_id`, `item_id`, `type`, `target_id`, `created_by` | `reference_id` is the UUID v5 of P23, so a repeat insert conflicts. `UNIQUE (item_id, type, target_id)` |
+| `reference_targets` | `target_id`, `uri`, `target`, `state`, `read_at` | `target_id` is the UUID v5 of the URI (rule 8). `state` is the last state read, as JSON of `KnownTargetState` |
+| `pull_request_reviews` | `target_id`, `reviewer_login`, `state` | PK on both: each reviewer's latest review (R1) |
+| `item_timelines` | `item_id`, `entry_count`, `head_segment`, `head_digest` | PK and FK to `items` |
+| `driver_grants` | `driver_grant_id` | PK |
+| `driver_grant_members` | `driver_grant_id`, `principal_id` | PK on the grant, `UNIQUE (principal_id)` |
+| `driver_grant_chat_agents` | `driver_grant_id`, `grant_id`, `expires_at` | PK on the grant, `UNIQUE (grant_id)` |
+| `driver_seat` | `seat`, `driver_grant_id`, `since` | `seat INTEGER PRIMARY KEY CHECK (seat = 1)`: one row per tenant (D1). FK to `driver_grants` |
+| `decision_bindings` | `question_id`, `author_uri`, `text_key`, `text_digest`, `text_size`, `bound_at` | PK on the question (D10) |
+| `decision_answers` | `question_id`, `answer_message_id`, `posted_at` | PK and FK to `decision_bindings` |
+| `decision_notes` | `question_id`, `note_id` | PK and FK to `decision_bindings` |
+| `thread_reads` | `question_id`, `reader_uri`, `read_at` | PK on both |
+| `recall_deliveries` | `webhook_id` | PK. Each insert deletes rows older than 30 days, recall's redelivery window, as the event log does |
+| `recall_receivers` | `connector_id`, `recall_webhook_id`, `sealed_secret` | PK and FK to the recall connector. The secret is sealed with the tenant data keys and `SECRETS_KEK`, like a connector credential ([RFC: Connectors D5](RFC-TUM-Connectors.md#data-and-credentials)) |
+
+`title` (200), `definition_of_done`, `outcome`, `end_condition` (4,000) and `reason` (1,000) are bounded text read with every item. Their migration carries `-- bulk-data-reviewed: bounded item text, read on every card`.
+
+P33: Each write caps what it stores, so every item keeps a fixed, small number of rows ([Storage](https://github.com/tumpel/control-plane/blob/main/rules/storage.md) rules 2 and 5): 100 references per item, 200 direct items per project, and 2 read markers per thread (sender and target; an outside reader marks nothing). A write past a cap answers 422 `InvalidRequest`, naming the cap.
+
+P34: A note and every other timeline entry lives in R2, because an item's timeline is an unbounded list (tenet 10). Each item's timeline is a run of segments at `tenants/<tenantId>/items/<itemId>/timeline/<segment>.json`, each holding up to 100 entries oldest first. An append reads the head segment, writes it back with the new entry and moves `item_timelines` in one conditional update on `entry_count`. A full head starts the next segment. A decision text over 4,000 characters follows the same rule: `decision_bindings` keeps its key, digest and size, and the text lives at `tenants/<tenantId>/decisions/<questionId>.json`. Every write path asserts its rows-written bound in a scenario test (Storage rule 3): an append writes one row, a transition three at most, a Decide four at most.
+
+P35: `Items_listTimeline` reads segments from the head backwards, one page per segment. A kind filter reads at most 10 segments per page and answers a cursor when it stops. The brief reads the item's segments and its ancestors' segments. An ancestor is at most two levels up (S1), so a brief reads three timelines.
+
+### Derived on read
+
+P36: Tumpel stores no rollup, no stall, no badge and no count (S13). Each read derives them in one query per page: a recursive CTE over `tasks.parent_item_id` and `stories_under_epics` finds descendants and a project's content, and aggregates over them. Nothing is stored, so nothing goes stale and nothing invalidates. A client re-reads when an event says the inputs changed (P44).
+
+| Value | Inputs |
+| ----- | ------ |
+| Rollup (S11, W5) | `items.state` over the descendant or content tasks |
+| Last movement | `MAX(last_movement_at)` over the item and its descendants. Every movement sets `last_movement_at` on the item it touches, in the write's transaction |
+| Needs an owner or a director | The owner tables, `story_foremen` and the foreman session's subscription state |
+| Open questions, waiting on a question | Recall's open questions, read once per page through `GET /v2/inbox?kind=question&state=Open`, matched to items by `about` |
+| Reference rollup, waiting on | `item_references` joined to `reference_targets`, `pull_request_reviews` and `items` |
+| Lane counters (W7) | The cards of the page at the board's level |
+
+P37: The stall rule changes with time alone, so a read also answers when the next row of T1 starts to hold. `ItemCard` gains `nextStall: NextStall`, a union of `NoNextStall` and `StallAt { at: offsetDateTime; reason }`, computed from the oldest open owner question plus 60 minutes, the review date and the last movement plus 60 minutes. A client sets one local timer for the earliest `at` it shows and re-renders then. The control plane runs no timer for it, and T3 holds for an open view (P45). This is an additive response field.
+
+### Reference resolution
+
+P38: Two resolvers exist. An item target resolves from `items` in the same query. A GitHub target resolves through the tenant's GitHub App installation: `References_add` reads it once with an installation token and writes `reference_targets`. Later changes arrive as GitHub webhook deliveries, so tumpel never polls GitHub (Architecture rule 4).
+
+1. `APP_EVENTS` gains `issues` and `pull_request_review`. `pull_request` is already in it ([RFC: Triggers D8](RFC-TUM-Triggers.md#the-github-source)). This is a manifest change for each existing stage's operator.
+2. The central database gains `reference_routes (tenant_id, target_id)`, written when a tenant first references a target and deleted with its last reference. It is routing data, as `trigger_routes` is ([RFC: Triggers D9](RFC-TUM-Triggers.md#the-github-source)). The GitHub adapter finds the tenant through `tenantOfInstallation`, then drops a delivery whose target has no route before it reaches the tenant.
+3. A matching delivery goes to the tenant through one new Tenant API operation, `referenceTargetChanged`, carrying the target id and the new state taken from the payload: issue state and `state_reason`, pull request `state`, `merged` and `draft`, or one reviewer's review. The tenant writes `reference_targets` or `pull_request_reviews` and appends P40's event.
+4. `installation` deleted or suspended, and `installation_repositories` removed, mark the affected targets Unknown with their last state kept (R3).
+
+GitHub sends each delivery once. A delivery that fails leaves the stored state until the next delivery for that target or a redelivery from the App's settings. The board shows the stored state with its `read_at`.
+
+### Events
+
+P39: The layer appends to the tenant's existing event log in the transaction that changes the state, and reaches clients through the existing paths only: `Events_list` and its stream, webhook endpoints, Web Push and subscriptions ([RFC: Events](RFC-TUM-Events.md)). Each event is one model in `TenantEvent` with ids and the fact that changed (RFC: Events D1). When the actor is a session, the append also writes `event_sessions`, so a foreman's crew filter matches its crew's work ([RFC: Foreman D10](RFC-TUM-Foreman.md#delivery)).
+
+| Event | Appended when | Payload beyond the envelope |
+| ----- | ------------- | --------------------------- |
+| `ItemCreated` | `Items_create` | `itemId` |
+| `ItemEdited` | `Items_patch` | `itemId`, `itemVersion` |
+| `ItemTransitioned` | `Items_transition` | `itemId`, `state` |
+| `ItemAssigned` | `Items_assign`, `Items_startAgent` | `itemId` |
+| `NoteAppended` | `Notes_append`, Decide's note | `itemId`, `noteId`, `kind` |
+| `ReferenceChanged` | `References_add`, `References_remove` | `itemId`, `referenceId` |
+| `ReferenceStateChanged` | `referenceTargetChanged`, one per referencing item | `itemId`, `referenceId` |
+| `ProjectChanged` | Create, archive, add, remove | `projectId` |
+| `DriverSeatMoved` | A transfer or a D4 move | `driverGrantId` |
+| `DriverGrantChanged` | `DriverGrants_create`, `_delete` | `driverGrantId` |
+| `ThreadChanged` | Ask, answer, reply or withdraw through tumpel, or a recall delivery | `questionId` |
+| `DecisionChanged` | Decide binds or writes a half | `questionId` |
+
+A question tumpel did not post, and a withdrawal sent straight to recall, reach tumpel through no delivery. They show on the next read. An outside receiver gets every event above through a webhook endpoint, and a Driver's phone gets `ThreadChanged` and `DecisionChanged` through Web Push.
+
+P40: Seat moves and Q8 withdrawals follow from existing calls. `Members_remove` and `OAuthGrants_revoke` gain a Tenant API call, `principalLeft` and `chatAgentGrantRevoked`, that moves the seat (D4) and withdraws the leaver's open questions in recall. Every call that can move the seat, `DriverGrants_delete` included, carries the tenant's Owners in join order from the central database, so the tenant Durable Object picks the earliest-joined Owner in the same transaction. `SessionArchived` withdraws the session's open questions in the transaction's after-commit step. A bound thread refuses the withdrawal (P27) and stays finishable. A chat agent's grant expiry is a known deadline: when the seat moves to a chat agent, the tenant Durable Object sets its alarm for `expires_at`, and the alarm moves the seat. A deadline set by the write that creates it is the pattern of `SessionTimer`, with no scan.
+
+### Agent writes
+
+P41: A turn token ([RFC: Foreman D8](RFC-TUM-Foreman.md#origin)) makes the caller `TurnOrigin`, and the session acts as itself: its URI is the actor, the timeline entry records the `turnId`, and `event_sessions` records the session. It gets the agent rows of each table (create under an item it owns or directs, owner and foreman rights, N3 for owners, Q5 and Q6) and never the member rows of its principal: a turn token on `Projects_create`, a Supervisor note on another's item or a reference on an item it neither owns nor directs answers 403 `Forbidden`. A Driver action answers `DriverSeatRequired` (P7). `ChatAgentOrigin` acts with its member's role for member rows and holds the seat only through its own grant. Every check reads `PrincipalRole` from the Tenant API request and the owner tables in the write's transaction.
 
 ## Dashboard rendering
 
-Part 2 fills this section: how the views of [Project-management views](pm-layer-ux.md) read these operations and the event stream.
+[Project-management views](pm-layer-ux.md) is the source for every view. Its [phone-first rules](pm-layer-ux.md#phone-first) (P1 to P5 there, made explicit in [#10](https://github.com/tumpel/.github/pull/10)) bind every dashboard PR. This section says what each view reads and how it stays live.
+
+P42: The phone layout is the base. The board, the drill-down, the decision queue and every Driver action are built at 360 x 800 and 390 x 844 first. The 640 px breakpoint of the views doc only widens: lanes sit side by side, the drill-down gains its side column, and the tab bar moves to the top bar. A control exists once and renders at both widths, so no Driver action, and no other action, exists only on a desktop. A view takes its height from `dvh`, the viewport meta sets `interactive-widget=resizes-content`, and each composer and form sits in the resized viewport, so the focused field and its primary action stay above the keyboard.
+
+P43: Each view reads only the operations below, through the generated `@tumpel/api` client and TanStack Query, one query key per operation and input.
+
+| View | Reads | Writes |
+| ---- | ----- | ------ |
+| Board | `Projects_list?level`, then `Items_list?projectId&level` per lane as the lane enters the viewport; the header chip from `DriverSeat_get` | `Projects_create`, `Projects_archive`, `Projects_removeItem` |
+| Drill-down | `Items_get` (header, children, links, memberships, breadcrumb), `Items_listTimeline` page by page | `Items_transition`, `Items_assign`, `Items_patch`, `Notes_append`, `References_add`, `References_remove`, `Projects_addItems`, `Questions_ask` |
+| Add work, Add reference | `Items_list?q`, `References_searchTargets` | As above |
+| Inbox | `Questions_list?box`, then `Questions_get` | `Questions_markRead` for the sender or target, `Questions_answer`, `Questions_reply`, `Questions_withdraw` |
+| Decision queue | `Decisions_list` | `Decisions_decide`, `Questions_reply`, `Items_assign` |
+| Transfer seat | `DriverGrants_list` | `DriverSeat_transfer` |
+
+A refusal shows its `Problem` per [the dashboard error pattern](dashboard.md#errors-and-signed-out-state). A `DriverSeatRequired` refusal also re-reads the seat, so the chip names the new holder.
+
+P44: The dashboard holds one event stream per tenant ([RFC: Events D3](RFC-TUM-Events.md#reading-the-log), slice D1) and invalidates queries by event type. It never reads on a timer.
+
+| Event | Invalidates |
+| ----- | ----------- |
+| `ItemCreated`, `ItemEdited`, `ItemTransitioned`, `ItemAssigned`, `ReferenceChanged`, `ReferenceStateChanged` | That item's `Items_get`, every `Items_list` and `Projects_list` |
+| `NoteAppended` | That item's `Items_listTimeline` and `Items_get`, every `Items_list` (movement clears a No movement stall) |
+| `ProjectChanged` | `Projects_list`, every `Items_list` |
+| `ThreadChanged` | `Questions_list`, that `Questions_get`, `Decisions_list`, every `Items_list` (question badges and stall reason 1) |
+| `DecisionChanged` | `Decisions_list`, that `Questions_get` |
+| `DriverSeatMoved`, `DriverGrantChanged` | `DriverSeat_get`, `Decisions_list`, `DriverGrants_list` |
+
+Invalidations within one second fold into one read per query. Only mounted queries read again, so a phone reads the lanes in view.
+
+P45: A stall badge appears with no event. The view sets one timer for the earliest `nextStall.at` among the cards it shows (P37) and invalidates those queries when it fires. A lost stream reconnects with its last `eventId`. An `EventCursorExpired` refusal reads every mounted query again.
+
+### Acceptance criteria
+
+Every dashboard PR for this layer meets these, checked by the reviewer on the attached screenshots:
+
+1. No horizontal scroll at 360 and 390 wide (phone rule P1).
+2. Every tap target at least 44 x 44 px (P2).
+3. Every form and composer usable with the keyboard open (P3).
+4. No Driver action only on a desktop (P4).
+5. Screenshots at 390 x 844 and 360 x 800 for each screen and state the PR touches (P5).
+6. Each view reads only the operations of P43 and stays live through P44 and P45, with no timer read.
 
 ## FAQ
 
@@ -461,6 +594,14 @@ A sender can withdraw straight in recall. The lock makes recall refuse that with
 
 Recall already posts every message on one route with `kind`. An answer differs only in its uniqueness rule (P26).
 
+### Why do notes live in R2?
+
+An item's timeline grows without bound, and a table holds a fixed, small number of rows per entity (P34).
+
+### How does a stall badge appear when nothing happens?
+
+Each read says when the next stall starts, and the open view re-reads at that moment (P37, P45).
+
 ### Why no operation for the projects that hold an item?
 
 `Items_get` returns them with their ancestors, and API rule 2 forbids a second read of the same data (P13).
@@ -471,7 +612,7 @@ No. A Driver action with a turn token answers `DriverSeatRequired` (P7).
 
 ### What does tumpel keep of a thread?
 
-Its id, inside a binding, a read marker or a Decision note. The text stays in recall (P25, part 2).
+Its id, inside a binding, a read marker or a delivery id. The thread text stays in recall (P25, P32).
 
 ## Appendix of terms
 
