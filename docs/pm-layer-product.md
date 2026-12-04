@@ -177,7 +177,7 @@ Q6: The target answers, and a question takes one answer (recall changes 1 and 4)
 
 Q7: Tumpel sends the answer, and each later reply, to an asking agent session as its next turn, behind its running turn. The turn names the thread and the subject. Tumpel sends one turn per `webhook-id`.
 
-Q8: A question stays open until answered or withdrawn. Its sender withdraws it. Tumpel withdraws an agent's open questions when its session is archived, and a member's questions to and from that member when they leave the tenant. A withdrawn thread is final and never enters the decision queue. Withdrawal depends on recall change 3.
+Q8: A question stays open until answered or withdrawn. Its sender withdraws it. Tumpel withdraws an agent's open questions when its session is archived, and a member's questions to and from that member when they leave the tenant. A withdrawn thread is final and never enters the decision queue. Withdrawal depends on recall change 3. Once Decide binds a decision (D10), the question can no longer be withdrawn, and that decision can still be finished. A withdrawal that commits first takes the entry out of the queue, and Decide on it is refused.
 
 Q9: Every thread a reader takes part in sits in one inbox list, checked in this order:
 
@@ -193,8 +193,10 @@ The pinned [recall inbox contract](https://github.com/mvhenten/recall/blob/85306
 
 1. A question carries a target: a member, an agent session, a chat agent or the Driver seat (Q2, Q5, Q6, Q9, D6).
 2. A question can come from a sender with no session, such as a member or a chat agent (Q2, Q5).
-3. The sender withdraws an open question, and recall marks the thread withdrawn and final (Q8).
-4. Recall accepts one answer per question and refuses a second, so Decide relies on the answer it posted (Q6, D9, D10, D11).
+3. The sender withdraws an open question, and recall marks the thread withdrawn and final, then refuses an answer to it (Q8).
+4. Recall takes an answer as a separate kind from a reply, accepts one answer per question and refuses a second. A reply never answers a question, so Decide relies on the answer it posted (Q6, D9, D10, D11, D12).
+5. Recall sends a signed delivery for each reply posted after the answer, each with its own `webhook-id`, so tumpel can wake the asking session once per reply (Q7).
+6. Recall keeps an open question and its thread, with no expiry or eviction, until it is answered or withdrawn (Q8, D6).
 
 ## Notes
 
