@@ -4,9 +4,9 @@
 <text x="20" y="28" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#222222">Board states, phone: empty, loading, error, stalled</text>
 <text x="20" y="50" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Empty, 390 x 844</text>
 <g transform="translate(20 60)">
-<clipPath id="clip53"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<clipPath id="clip1"><rect x="0" y="0" width="390" height="788"/></clipPath>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip53)">
+<g clip-path="url(#clip1)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Board</text>
 <rect x="251.36" y="30" width="122.64" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="312.68" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ New project</text>
@@ -28,9 +28,9 @@
 </g>
 <text x="450" y="50" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Empty, 360 x 800</text>
 <g transform="translate(450 60)">
-<clipPath id="clip54"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<clipPath id="clip2"><rect x="0" y="0" width="360" height="744"/></clipPath>
 <rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip54)">
+<g clip-path="url(#clip2)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Board</text>
 <rect x="221.36" y="30" width="122.64" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="282.68" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ New project</text>
@@ -52,9 +52,9 @@
 </g>
 <text x="20" y="944" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Loading, 390 x 844</text>
 <g transform="translate(20 954)">
-<clipPath id="clip55"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<clipPath id="clip3"><rect x="0" y="0" width="390" height="788"/></clipPath>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip55)">
+<g clip-path="url(#clip3)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Board</text>
 <rect x="251.36" y="30" width="122.64" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="312.68" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ New project</text>
@@ -68,7 +68,7 @@
 <text x="70.32" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Stalled only</text>
 <rect x="132.64" y="138" width="122.08" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
 <text x="193.68" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Open questions</text>
-<rect x="16" y="190" width="358" height="118" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="0" y="190" width="390" height="118" rx="0" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="16" y="316" width="358" height="156" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="16" y="480" width="358" height="116" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="16" y="604" width="358" height="48" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
@@ -85,9 +85,9 @@
 </g>
 <text x="450" y="944" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Loading, 360 x 800</text>
 <g transform="translate(450 954)">
-<clipPath id="clip56"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<clipPath id="clip4"><rect x="0" y="0" width="360" height="744"/></clipPath>
 <rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip56)">
+<g clip-path="url(#clip4)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Board</text>
 <rect x="221.36" y="30" width="122.64" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="282.68" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ New project</text>
@@ -101,7 +101,7 @@
 <text x="70.32" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Stalled only</text>
 <rect x="132.64" y="138" width="122.08" height="44" rx="22" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
 <text x="193.68" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Open questions</text>
-<rect x="16" y="190" width="328" height="118" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
+<rect x="0" y="190" width="360" height="118" rx="0" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="16" y="316" width="328" height="156" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="16" y="480" width="328" height="116" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="16" y="604" width="328" height="48" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
@@ -118,9 +118,9 @@
 </g>
 <text x="20" y="1838" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Error, 390 x 844</text>
 <g transform="translate(20 1848)">
-<clipPath id="clip57"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<clipPath id="clip5"><rect x="0" y="0" width="390" height="788"/></clipPath>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip57)">
+<g clip-path="url(#clip5)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Board</text>
 <rect x="251.36" y="30" width="122.64" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="312.68" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ New project</text>
@@ -154,9 +154,9 @@
 </g>
 <text x="450" y="1838" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Error, 360 x 800</text>
 <g transform="translate(450 1848)">
-<clipPath id="clip58"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<clipPath id="clip6"><rect x="0" y="0" width="360" height="744"/></clipPath>
 <rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip58)">
+<g clip-path="url(#clip6)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Board</text>
 <rect x="221.36" y="30" width="122.64" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="282.68" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ New project</text>
@@ -190,9 +190,9 @@
 </g>
 <text x="20" y="2732" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Stalled only, 390 x 844</text>
 <g transform="translate(20 2742)">
-<clipPath id="clip59"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<clipPath id="clip7"><rect x="0" y="0" width="390" height="788"/></clipPath>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip59)">
+<g clip-path="url(#clip7)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Board</text>
 <rect x="251.36" y="30" width="122.64" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="312.68" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ New project</text>
@@ -246,9 +246,9 @@
 </g>
 <text x="450" y="2732" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Stalled only, 360 x 800</text>
 <g transform="translate(450 2742)">
-<clipPath id="clip60"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<clipPath id="clip8"><rect x="0" y="0" width="360" height="744"/></clipPath>
 <rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip60)">
+<g clip-path="url(#clip8)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Board</text>
 <rect x="221.36" y="30" width="122.64" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="282.68" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">+ New project</text>

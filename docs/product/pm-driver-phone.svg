@@ -4,9 +4,9 @@
 <text x="20" y="28" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#222222">Driver routes, phone: transfer an owner or a foreman, reopen, finish a bound decision</text>
 <text x="20" y="50" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a task owner, 390 x 844</text>
 <g transform="translate(20 60)">
-<clipPath id="clip11"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<clipPath id="clip1"><rect x="0" y="0" width="390" height="788"/></clipPath>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip11)">
+<g clip-path="url(#clip1)">
 <rect x="16" y="30" width="358" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="195" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
 <text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Tenant downloads invoices</text>
@@ -84,9 +84,9 @@
 </g>
 <text x="450" y="50" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a task owner, 360 x 800</text>
 <g transform="translate(450 60)">
-<clipPath id="clip12"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<clipPath id="clip2"><rect x="0" y="0" width="360" height="744"/></clipPath>
 <rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip12)">
+<g clip-path="url(#clip2)">
 <rect x="16" y="30" width="328" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="180" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
 <text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Tenant downloads invoices</text>
@@ -164,9 +164,9 @@
 </g>
 <text x="20" y="944" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a story foreman, 390 x 844</text>
 <g transform="translate(20 954)">
-<clipPath id="clip13"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<clipPath id="clip3"><rect x="0" y="0" width="390" height="788"/></clipPath>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip13)">
+<g clip-path="url(#clip3)">
 <rect x="16" y="30" width="358" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="195" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
 <text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Billing export</text>
@@ -230,6 +230,12 @@
 <text x="328.76" y="657" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
 <text x="28" y="653" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Name the file</text>
 <text x="28" y="673" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-8</text>
+<rect x="16" y="689" width="358" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="362" y="724" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="311.52" y="703" width="34.48" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="328.76" y="717" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
+<text x="28" y="713" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Log the export</text>
+<text x="28" y="733" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-7</text>
 </g>
 <rect x="0" y="788" width="390" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
 <rect x="4" y="794" width="122" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
@@ -250,11 +256,11 @@
 <rect x="155" y="8" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="none" stroke="#555555" stroke-width="2"/>
 </g>
-<text x="450" y="944" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a story foreman, 360 x 800</text>
+<text x="450" y="944" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Transfer a story foreman, 360 x 800 (scrolls)</text>
 <g transform="translate(450 954)">
-<clipPath id="clip14"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<clipPath id="clip4"><rect x="0" y="0" width="360" height="744"/></clipPath>
 <rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip14)">
+<g clip-path="url(#clip4)">
 <rect x="16" y="30" width="328" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="180" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
 <text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Billing export</text>
@@ -318,6 +324,12 @@
 <text x="298.76" y="657" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
 <text x="28" y="653" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Name the file</text>
 <text x="28" y="673" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-8</text>
+<rect x="16" y="689" width="328" height="60" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="332" y="724" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<rect x="281.52" y="703" width="34.48" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="298.76" y="717" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Met</text>
+<text x="28" y="713" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Log the export</text>
+<text x="28" y="733" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#777777" text-anchor="start">agent-7</text>
 </g>
 <rect x="0" y="744" width="360" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
 <rect x="4" y="750" width="112" height="44" rx="4" fill="#f4f4f4" stroke="#dddddd" stroke-width="1"/>
@@ -340,9 +352,9 @@
 </g>
 <text x="20" y="1838" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Reopen a blocked task, 390 x 844</text>
 <g transform="translate(20 1848)">
-<clipPath id="clip15"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<clipPath id="clip5"><rect x="0" y="0" width="390" height="788"/></clipPath>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip15)">
+<g clip-path="url(#clip5)">
 <rect x="16" y="30" width="358" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="195" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
 <text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Tenant downloads invoices</text>
@@ -402,9 +414,9 @@
 </g>
 <text x="450" y="1838" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Reopen a blocked task, 360 x 800</text>
 <g transform="translate(450 1848)">
-<clipPath id="clip16"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<clipPath id="clip6"><rect x="0" y="0" width="360" height="744"/></clipPath>
 <rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip16)">
+<g clip-path="url(#clip6)">
 <rect x="16" y="30" width="328" height="44" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1"/>
 <text x="180" y="56.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle"></text>
 <text x="28" y="57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">&lt;  Tenant downloads invoices</text>
@@ -464,21 +476,25 @@
 </g>
 <text x="20" y="2732" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Finish a bound decision after taking the seat, 390 x 844</text>
 <g transform="translate(20 2742)">
-<clipPath id="clip17"><rect x="0" y="0" width="390" height="788"/></clipPath>
+<clipPath id="clip7"><rect x="0" y="0" width="390" height="788"/></clipPath>
 <rect x="0" y="0" width="390" height="844" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip17)">
+<g clip-path="url(#clip7)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
 <rect x="272.08" y="30" width="101.92" height="44" rx="4" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
 <text x="323.04" y="56.32" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Driver: you</text>
-<rect x="16" y="86" width="358" height="76" rx="6" fill="#f7f7f7" stroke="#dddddd" stroke-width="1"/>
-<text x="28" y="106" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">foreman-2 on Tenant downloads invoices, 2 h  -  Dec...</text>
-<text x="28" y="128" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Ship the export without PDF?</text>
-<text x="28" y="148" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Decision by ana: "Yes. PDF moves to next w...</text>
-<rect x="16" y="170" width="358" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
-<text x="195" y="196.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Finish deciding</text>
-<rect x="16" y="222" width="358" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
-<text x="362" y="251" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
-<text x="28" y="251" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">History, last 7 days (3)</text>
+<rect x="16" y="86" width="358" height="96" rx="6" fill="#f7f7f7" stroke="#dddddd" stroke-width="1"/>
+<rect x="16" y="86" width="358" height="124" rx="6" fill="#f7f7f7" stroke="#dddddd" stroke-width="1"/>
+<text x="28" y="106" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">foreman-2 on Tenant downloads invoices, 2 h</text>
+<rect x="28" y="114" width="65.28" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="60.64" y="128" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Deciding</text>
+<text x="28" y="156" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Ship the export without PDF?</text>
+<text x="28" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Decision by ana: "Yes. PDF moves to next</text>
+<text x="28" y="196" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">week."</text>
+<rect x="16" y="218" width="358" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="195" y="244.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Finish deciding</text>
+<rect x="16" y="270" width="358" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="362" y="299" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<text x="28" y="299" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">History, last 7 days (3)</text>
 </g>
 <rect x="0" y="788" width="390" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
 <rect x="4" y="794" width="122" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
@@ -492,21 +508,25 @@
 </g>
 <text x="450" y="2732" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222">Finish a bound decision after taking the seat, 360 x 800</text>
 <g transform="translate(450 2742)">
-<clipPath id="clip18"><rect x="0" y="0" width="360" height="744"/></clipPath>
+<clipPath id="clip8"><rect x="0" y="0" width="360" height="744"/></clipPath>
 <rect x="0" y="0" width="360" height="800" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
-<g clip-path="url(#clip18)">
+<g clip-path="url(#clip8)">
 <text x="16" y="58" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
 <rect x="242.08" y="30" width="101.92" height="44" rx="4" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
 <text x="293.04" y="56.32" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="middle">Driver: you</text>
-<rect x="16" y="86" width="328" height="76" rx="6" fill="#f7f7f7" stroke="#dddddd" stroke-width="1"/>
-<text x="28" y="106" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">foreman-2 on Tenant downloads invoices, 2 h  -...</text>
-<text x="28" y="128" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Ship the export without PDF?</text>
-<text x="28" y="148" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Decision by ana: "Yes. PDF moves to ne...</text>
-<rect x="16" y="170" width="328" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
-<text x="180" y="196.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Finish deciding</text>
-<rect x="16" y="222" width="328" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
-<text x="332" y="251" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
-<text x="28" y="251" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">History, last 7 days (3)</text>
+<rect x="16" y="86" width="328" height="96" rx="6" fill="#f7f7f7" stroke="#dddddd" stroke-width="1"/>
+<rect x="16" y="86" width="328" height="124" rx="6" fill="#f7f7f7" stroke="#dddddd" stroke-width="1"/>
+<text x="28" y="106" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="start">foreman-2 on Tenant downloads invoices, 2 h</text>
+<rect x="28" y="114" width="65.28" height="20" rx="10" fill="#222222" stroke="#555555" stroke-width="1"/>
+<text x="60.64" y="128" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">Deciding</text>
+<text x="28" y="156" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Ship the export without PDF?</text>
+<text x="28" y="176" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">Decision by ana: "Yes. PDF moves to next</text>
+<text x="28" y="196" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">week."</text>
+<rect x="16" y="218" width="328" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="180" y="244.68" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Finish deciding</text>
+<rect x="16" y="270" width="328" height="48" rx="0" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="332" y="299" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#222222" text-anchor="end">&gt;</text>
+<text x="28" y="299" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="start">History, last 7 days (3)</text>
 </g>
 <rect x="0" y="744" width="360" height="56" rx="0" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
 <rect x="4" y="750" width="112" height="44" rx="4" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
