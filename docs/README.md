@@ -9,6 +9,7 @@ Design and product docs for Tumpel.
 - [Project-management layer: product behaviour](pm-layer-product.md)
 - [Repository picker](repository-picker.md)
 - [Project-management views](pm-layer-ux.md)
+- [Project-management layer: technical spec](pm-layer-spec.md)
 - [Triggers: product review and configuration UX](triggers.md)
 
 ## Guides
