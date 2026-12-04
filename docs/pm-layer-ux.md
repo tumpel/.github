@@ -4,6 +4,30 @@
 
 The board is the main view of the dashboard's project-management layer. It shows one swim lane per project. Each lane holds cards for the epics, stories or tasks in that project, sorted by state. A card names its owner and shows a badge when the item stalls or waits on a question. Opening a card shows the item with its timeline, its references and its transitions. Two more views sit beside the board. The question inbox holds the reader's threads. The decision queue holds the entries that wait on the Driver. Each control's intent is listed in the appendix.
 
+## Phone first
+
+The Driver runs the project from a phone. Every view and every Driver action is designed at phone width first, then widened for a desktop. The two reference screens are 390 x 844 and 360 x 800 CSS pixels. Each phone mockup draws the 360 px wide screen, the narrower of the two.
+
+A reviewer checks these rules on a screenshot at both sizes:
+
+- P1. The page never scrolls sideways. No element is wider than the screen.
+- P2. Every tap target measures 44 x 44 px or more. A text-only control, such as a tab, a list row or Back, counts the row or cell that holds it.
+- P3. With the keyboard open, the focused field and the form's primary action both sit in view above the keyboard, without scrolling.
+- P4. Every Driver action on a desktop also works on a phone.
+- P5. Every dashboard pull request for this layer attaches a screenshot at each reference size for each screen it touches.
+
+Each screen adds its own checks:
+
+| Screen                             | Phone checks at 360 and 390 wide                                                                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Board                              | The level control, both filters, New project and the lane menu are each 44 px tall. Blocked and Done fold into one 44 px row. A long press on a card opens Remove from this project. |
+| Drill-down at task, story and epic | Transitions, Ask, the tabs, the project chips and the child rows are each 44 px tall. The task composer and its kind picker sit above the tab bar.                                   |
+| Project membership and edit forms  | New project, Add work, Add to project and Add reference pass P3. Add, Remove and the chip x are each 44 px tall.                                                                     |
+| Inbox list                         | The three list tabs and each thread row are 44 px tall.                                                                                                                              |
+| Inbox thread                       | Answer, Reply, Withdraw and Decide pass P3.                                                                                                                                          |
+| Decision queue and Decide          | The Driver chip, Transfer seat, Decide, Reply, Assign, Finish deciding and each linked reference row are 44 px tall.                                                                 |
+| Empty, loading, error and stalled  | Try again, New project, Ask the owner and Add a supervisor note are each 44 px tall. A skeleton keeps the size of the control it stands for.                                         |
+
 ## Scope
 
 This doc owns layout, navigation, breadcrumbs, URLs and the mapping of each control to an intent. [Product behaviour](pm-layer-product.md) owns every rule and every term. The views link these sections of it:
@@ -39,6 +63,8 @@ A level control picks the card kind: epics, stories or tasks. Stalled only and O
 ![Picking a destination project, wide screen](product/pm-membership-desktop.svg)
 
 ![Inherited membership refusal, phone](product/pm-membership-phone.svg)
+
+![Add a reference with the keyboard open, phone at 360 x 800](product/pm-edit-keyboard-phone.svg)
 
 The lane menu holds Add work and Archive. Add work searches items for that lane. Add to project on the drill-down fixes the item and asks for the destination among the open projects. A project that already holds the item reads In and names the ancestor. A chip names the ancestor that brings the item in. Its x, and Remove from this project on a card menu, can hit the W3 refusal. That refusal names the ancestor and links to it, and the chip stays.
 

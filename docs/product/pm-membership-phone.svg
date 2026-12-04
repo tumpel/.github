@@ -32,17 +32,17 @@
 <rect x="550.0" y="62" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
 <text x="450" y="100" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="start">&lt;  Tenant downloads invoices</text>
 <text x="426" y="132" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#222222" text-anchor="start">Add CSV endpoint</text>
-<rect x="426" y="146" width="201.60000000000002" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
-<text x="526.8" y="160" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">My week via Billing export  x</text>
-<rect x="426" y="172" width="265.6" height="20" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
-<text x="558.8" y="186" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Release 2.4 push via Tenant downl...  x</text>
-<rect x="426" y="208" width="328" height="150" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
-<text x="438" y="232" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Billing export keeps this task</text>
-<text x="438" y="250" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">in My week</text>
-<text x="438" y="274" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Remove Billing export from My</text>
-<text x="438" y="292" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">week instead.</text>
-<rect x="438" y="306" width="200" height="40" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
-<text x="538.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Open Billing export</text>
+<rect x="426" y="146" width="201.60000000000002" height="44" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="526.8" y="208" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">My week via Billing export  x</text>
+<rect x="426" y="196" width="265.6" height="44" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+<text x="558.8" y="246" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="middle">Release 2.4 push via Tenant downl...  x</text>
+<rect x="426" y="256" width="328" height="154" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="438" y="280" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">Billing export keeps this task</text>
+<text x="438" y="298" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="start">in My week</text>
+<text x="438" y="322" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">Remove Billing export from My</text>
+<text x="438" y="340" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">week instead.</text>
+<rect x="438" y="354" width="200" height="44" rx="4" fill="#222222" stroke="#555555" stroke-width="1.5"/>
+<text x="538.0" y="381" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Open Billing export</text>
 <text x="200" y="830" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="middle">Add to project: pick the destination</text>
 <text x="590" y="830" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="middle">Inherited membership: refusal, chip stays</text>
 </svg>
