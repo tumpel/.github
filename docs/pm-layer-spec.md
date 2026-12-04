@@ -1,0 +1,484 @@
+# Project-management layer: technical spec
+
+| Field   | Value |
+| ------- | ----- |
+| Status  | Proposed |
+| Scope   | Part 1, the protocol: TypeSpec models, operations and problems for the spine, projects, the Driver seat, notes, briefs and references; the question and answer protocol with recall; role grants at the API and MCP boundary. Part 2 fills in control-plane storage, events and dashboard rendering |
+| Related | [Product behaviour](pm-layer-product.md), [Project-management views](pm-layer-ux.md), [RFC: Events](RFC-TUM-Events.md), [RFC: Foreman](RFC-TUM-Foreman.md), [RFC: Triggers](RFC-TUM-Triggers.md), [RFC: Connectors](RFC-TUM-Connectors.md), [RFC: Tenant API](RFC-TUM-TenantApi.md) |
+
+Storage follows [ADR-010](https://github.com/tumpel/control-plane/blob/main/doc/adr/010-bulk-data-out-of-the-database.md). The database holds metadata only, and bulk data lives in R2.
+
+## Summary
+
+The layer is one set of TypeSpec operations in tumpel/protocol. The dashboard and the MCP server call them, and no client has an operation of its own. Every product rule is checked in the tenant Durable Object, in the transaction that commits the write, so a refusal reads the same on every surface.
+
+Items, projects, notes, references and the Driver seat live in the tenant database. Questions, answers and replies live in recall. Tumpel posts and reads them through recall's inbox, receives `answer.posted` and a new `reply.posted` as signed Standard Webhooks deliveries, and wakes an asking session through the existing queued-turn path. Decide binds its text in tumpel and locks the thread in recall before it writes either half, so neither a race nor a direct withdrawal can split a decision.
+
+Product rules keep their ids from the product doc (S, T, W, D, Q, N, R, G). This spec numbers its own decisions P1 onward.
+
+## Sources and conventions
+
+This spec settles what the architect rulings on [#9](https://github.com/tumpel/.github/pull/9) and [#8](https://github.com/tumpel/.github/pull/8) deferred: the reply event's name and payload, closed-thread retention, how a binding blocks a withdrawal that goes straight to recall, and the answer and reply wire format.
+
+P1: The models and operations land in two new protocol files, `typespec/lib/work.tsp` (spine, projects, seat, notes, references) and `typespec/lib/questions.tsp` (threads and decisions). They follow [TypeSpec](https://github.com/tumpel/control-plane/blob/main/rules/typespec.md): `<entity>Id` keys, `offsetDateTime` for business dates, epoch `int64` for `createdAt`, PascalCase string enums, a model per variant and inputs derived with `Create<X>`. Every refusal is the existing `Problem` in a `ProblemResponse`.
+
+P2: A note's `kind` is a value on one note model. Every kind carries the same fields, so TypeSpec rule 6, which forbids a model with a `kind` field standing in for differently shaped variants, does not apply. The note stays one primitive as the fixed design requires. A kind that grows its own fields becomes its own model by N7.
+
+P3: Every list operation pages with `cursor` and `limit`, at most 100 entries, and returns `{ entries, cursor }` with `cursor` empty at the end. Every write caps its input: 100 item ids per membership change, 20,000 characters per note or post, 4,000 per statement, 200 per title, 1,000 per reason.
+
+## Parties and URIs
+
+P4: Every party and item has one URI under the stage's dashboard origin. The item URI is the item's dashboard URL from [Project-management views](pm-layer-ux.md#url), so a person and a machine follow the same address.
+
+| Party or target | URI |
+| --------------- | --- |
+| Member          | `https://<dashboard>/t/<tenantId>/members/<principalId>` |
+| Agent session   | `https://<dashboard>/t/<tenantId>/sessions/<sessionId>` |
+| Chat agent      | `https://<dashboard>/t/<tenantId>/chat-agents/<grantId>` |
+| Driver seat     | `https://<dashboard>/t/<tenantId>/driver-seat` |
+| Item            | `https://<dashboard>/t/<tenantId>/items/<itemId>` |
+
+The API names parties by id, and the envelope names them by URI. Tumpel maps one to the other with this table and refuses a URI of another tenant with 422 `InvalidRequest`. Recall and any other envelope speaker treat a URI as an opaque label.
+
+P5: A chat agent becomes a caller kind. `RequestCaller` gains `ChatAgentOrigin { kind: "ChatAgent"; principalId; grantId }`, set when a request carries an access token of an OAuth grant other than the dashboard's (`OAuthGrant.clientId` is not `tumpel-dashboard`). A device token stays `PersonOrigin`, and a turn token stays `TurnOrigin` ([RFC: Foreman D8](RFC-TUM-Foreman.md#origin)). This is an additive union member.
+
+```typespec
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "kind" })
+union Actor {
+  Member: MemberActor,       // { kind: "Member"; principalId: EntityId }
+  Session: SessionActor,     // { kind: "Session"; sessionId: EntityId }
+  ChatAgent: ChatAgentActor, // { kind: "ChatAgent"; principalId: EntityId; grantId: EntityId }
+}
+
+@doc("Who a question goes to. ItemOwner resolves to the item's owner or foreman when the question is asked (Q5).")
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "kind" })
+union QuestionTarget {
+  Member: MemberActor,
+  Session: SessionActor,
+  ChatAgent: ChatAgentActor,
+  DriverSeat: DriverSeatParty, // { kind: "DriverSeat" }
+  ItemOwner: ItemOwnerTarget,  // { kind: "ItemOwner"; itemId: EntityId }
+}
+```
+
+## Role grants
+
+P6: Every rule of the product doc's "Who may call" column runs in the tenant Durable Object, inside the transaction that commits the write. The Worker passes the `RequestCaller` and the principal's `PrincipalRole` through the Tenant API and decides nothing. REST, MCP and the CLI share one handler per operation ([API](https://github.com/tumpel/control-plane/blob/main/rules/api.md) rule 5), so story 24 holds by construction. None of these operations joins the MCP-only or CLI-only lists of the [public surface](https://github.com/tumpel/control-plane/blob/main/doc/surface.md).
+
+P7: A Driver action (G2) is a write that only the seat allows the caller to make. The handler first applies the caller's own rights: owner, foreman, parent owner or foreman, N3 author row, Q6 party. When those allow the write, it is an ordinary action. When only the seat allows it, it is a Driver action, and the same transaction reads the seat row and checks three things:
+
+1. The caller is not `TurnOrigin`. Otherwise 403 `DriverSeatRequired`, detail "An agent session never holds the Driver seat" (G3).
+2. The caller is the holder: a `PersonOrigin` whose principal holds the seat, or a `ChatAgentOrigin` whose grant holds it.
+3. Otherwise 403 `DriverSeatRequired`, with the holder's display name in `detail` (D3).
+
+| Operation | Driver action when |
+| --------- | ------------------ |
+| `Decisions_decide` | Always |
+| `Notes_append` | The kind is Decision, or Supervisor on an item the caller owns or directs as a session, or Choice on an item the Driver owns |
+| `Questions_reply` | The thread targets the Driver seat and the caller is not its sender |
+| `Items_assign`, `Items_startAgent` | The assign table gives the change only to the Driver |
+| `Items_transition`, `Items_patch` | The caller neither owns nor directs the item |
+| `DriverSeat_transfer` | The caller is not an Owner |
+
+P8: The seat check commits with the write it guards. A thread post commits its seat check in the tenant Durable Object, then posts to recall. A Decide commits at its binding (P20). A transfer that commits after either point leaves the action standing.
+
+P9: Owner-only operations (`DriverGrants_create`, `DriverGrants_delete`) check `PrincipalRole.Owner` and refuse `TurnOrigin` with 403 `Forbidden`, as `Subscriptions_create` does. Every other actor rule that fails answers 403 `Forbidden`, and its `detail` names the rule in words, for example "Only the task's owner, its parent's owner or foreman, or the Driver assigns its owner."
+
+P10: Each MCP tool description states who may call it, after the pattern of [RFC: Foreman D23](RFC-TUM-Foreman.md#guidance-in-the-mcp-server). The MCP server's instructions tell an agent to ask a question with `tumpel_question_ask` rather than in its chat, and that the Driver seat is never an agent's.
+
+## Spine models
+
+```typespec
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "state" })
+union ItemState {
+  Open: OpenState,               // { state: "Open" }
+  Blocked: BlockedState,         // { state: "Blocked"; reason: Reason }
+  DoneMet: DoneMetState,         // { state: "DoneMet" }
+  DoneDropped: DoneDroppedState, // { state: "DoneDropped"; reason: Reason }
+}
+
+union Ownership { Owned: Owned /* { kind: "Owned"; owner: MemberActor | SessionActor } */, Unowned: Unowned }
+union Direction {
+  Active: ForemanActive,     // { kind: "Active"; sessionId: EntityId }
+  Inactive: ForemanInactive, // { kind: "Inactive"; sessionId: EntityId }, S4
+  None: NoForeman,           // { kind: "None" }
+}
+union StoryParent { Epic: UnderEpic /* { kind: "Epic"; epicItemId } */, None: TopLevel }
+
+model TaskItem {
+  kind: "Task";
+  @key @visibility(Lifecycle.Read) itemId: EntityId;
+  title: Title;
+  definitionOfDone: Statement;
+  @doc("A story or an epic (S1).") parentItemId: EntityId;
+  @visibility(Lifecycle.Read) owner: Ownership;
+  @visibility(Lifecycle.Read) state: ItemState;
+  @visibility(Lifecycle.Read) itemVersion: int64;
+  @visibility(Lifecycle.Read) createdAt: int64;
+}
+model StoryItem { kind: "Story"; /* itemId, title, itemVersion, createdAt as above */ outcome: Statement; parent: StoryParent; direction: Direction; state: ItemState; }
+model EpicItem  { kind: "Epic";  /* as above */ endCondition: Statement; reviewAt: offsetDateTime; owner: Ownership; state: ItemState; }
+union Item { Task: TaskItem, Story: StoryItem, Epic: EpicItem }
+
+model Rollup { metTasks: int32; allTasks: int32; }  // S11, W5
+
+@discriminated(#{ envelope: "none", discriminatorPropertyName: "reason" })
+union Stall {
+  None: NotStalled,                   // { reason: "None" }
+  WaitingOnQuestion: WaitingStall,    // { reason: "WaitingOnQuestion"; since: offsetDateTime; questionId: EntityId }
+  PastReviewDate: PastReviewStall,    // { reason: "PastReviewDate"; since: offsetDateTime }
+  NoMovement: NoMovementStall,        // { reason: "NoMovement"; since: offsetDateTime }
+}
+
+union ProjectMembership {
+  Direct: DirectMembership,       // { kind: "Direct"; projectId; name: DisplayName; state: ProjectState }
+  Inherited: InheritedMembership, // { kind: "Inherited"; projectId; name; state; ancestorItemId: EntityId }
+}
+
+@doc("An item as a card shows it. Every field is derived on read (S13).")
+model ItemCard {
+  item: Item;
+  rollup: Rollup;            // a task's rollup counts itself: 1 of 1 when DoneMet
+  stall: Stall;
+  needsAssignment: boolean;  // needs an owner or needs a director
+  openQuestions: int32;      // on the item and its descendants (S12)
+  stalledDescendants: int32;
+  lastMovementAt: offsetDateTime;
+  references: ReferenceRollup;
+  memberships: ProjectMembership[];
+}
+
+model ItemDetail {
+  ...ItemCard;
+  ancestors: ItemRef[];      // nearest first, for the breadcrumb
+  children: ItemCard[];      // a story's tasks, an epic's stories
+  links: ReferenceView[];
+  waitingOn: ItemRef[];      // items whose blocks reference counts this item (R1)
+}
+
+union ItemTransition {
+  Block: Block,     // { to: "Blocked"; reason: Reason }
+  Unblock: Unblock, // { to: "Open" }
+  Meet: Meet,       // { to: "DoneMet" }
+  Drop: Drop,       // { to: "DoneDropped"; reason: Reason }
+}
+
+union ItemAssignment {
+  Owner: AssignOwner,     // { kind: "Owner"; owner: MemberActor | SessionActor }, task or epic
+  Foreman: AssignForeman, // { kind: "Foreman"; sessionId: EntityId }, story
+}
+
+model ItemPatch {
+  itemVersion: int64;  // the version last read; a mismatch answers 409 Conflict
+  title?: Title;
+  statement?: Statement;
+  parentItemId?: EntityId;
+  reviewAt?: offsetDateTime;
+}
+```
+
+`ItemPatch` follows the existing `*_patch` operations: an absent field keeps its value, and only a patch body carries `?`. A field that does not fit the kind answers 422 `InvalidRequest`.
+
+P11: `Items_create` takes `TaskCreate`, `StoryCreate` or `EpicCreate`, each with its first assignment as a union member: `{ item, assignment: ItemAssignment | Unassigned }`. A create whose statement is empty, whose parent breaks S1 or whose `reviewAt` is not in the future answers 422 `InvalidRequest`. The create table runs as P6.
+
+P12: `Items_transition` takes one `ItemTransition`. A transition the state table does not list answers 409 `InvalidTransition`, naming the current state. Any write but a note or a reference on a Done item answers 409 `ItemDone` (S7).
+
+## Projects
+
+```typespec
+enum ProjectState { Open: "Open", Archived: "Archived" }
+model Project {
+  @key @visibility(Lifecycle.Read) projectId: EntityId;
+  @visibility(Lifecycle.Read, Lifecycle.Create) name: DisplayName;
+  @visibility(Lifecycle.Read, Lifecycle.Create) startsAt: offsetDateTime;
+  @visibility(Lifecycle.Read, Lifecycle.Create) endsAt: offsetDateTime;
+  @visibility(Lifecycle.Read) state: ProjectState;
+  @visibility(Lifecycle.Read) createdAt: int64;
+}
+model ProjectCreate is Create<Project>;
+model ProjectLane { project: Project; rollup: Rollup; stalledCards: int32; openQuestions: int32; }
+enum ItemLevel { Epic: "Epic", Story: "Story", Task: "Task" }
+```
+
+P13: `Projects_list` takes `state` (default `Open`) and `level`, which W7's stalled counter counts at. "List the projects that hold an item" is `Items_get`'s `memberships`: the views read it with the item they already load, so a second operation would serve the same need ([API](https://github.com/tumpel/control-plane/blob/main/rules/api.md) rule 2). Each membership names the ancestor that brings the item in.
+
+P14: `Projects_addItems` takes up to 100 item ids and answers the lane. An item already in the content changes nothing (W3). `Projects_removeItem` on an item held only through an ancestor answers 409 `InheritedMembership`, naming the ancestor's title in `detail`. Both answer 409 `ProjectArchived` on an archived project. `Projects_archive` on an archived project answers the project unchanged.
+
+## Operations
+
+| Intent | Operation | Route | MCP tool |
+| ------ | --------- | ----- | -------- |
+| List projects with rollups and counters | `Projects_list` | `GET /v1/projects` | `tumpel_project_list` |
+| List the projects that hold an item | `Items_get` (P13) | `GET /v1/items/{itemId}` | `tumpel_item_get` |
+| List items, by kind, text, parent, state, badge, project | `Items_list` | `GET /v1/items?kind&q&parentItemId&state&stalled&openQuestions&projectId` | `tumpel_item_list` |
+| Get an item with rollup and live references | `Items_get` | `GET /v1/items/{itemId}` | `tumpel_item_get` |
+| List an item's timeline, by kind | `Items_listTimeline` | `GET /v1/items/{itemId}/timeline?entry` | `tumpel_item_list_timeline` |
+| Read a brief | `Items_getBrief` | `GET /v1/items/{itemId}/brief` | `tumpel_item_get_brief` |
+| Search reference targets | `References_searchTargets` | `GET /v1/reference-targets?q&type` | `tumpel_reference_search_targets` |
+| List threads, by inbox list, subject or target | `Questions_list` | `GET /v1/questions?box&about&target` | `tumpel_question_list` |
+| Get a thread | `Questions_get` | `GET /v1/questions/{questionId}` | `tumpel_question_get` |
+| Get the decision queue | `Decisions_list` | `GET /v1/decisions` | `tumpel_decision_list` |
+| Get the Driver seat | `DriverSeat_get` | `GET /v1/driver-seat` | `tumpel_driver_seat_get` |
+| List Driver seat candidates | `DriverGrants_list` (P18) | `GET /v1/driver-grants` | `tumpel_driver_grant_list` |
+| Create a project | `Projects_create` | `POST /v1/projects` | `tumpel_project_create` |
+| Archive a project | `Projects_archive` | `POST /v1/projects/{projectId}/archive` | `tumpel_project_archive` |
+| Add items to a project | `Projects_addItems` | `POST /v1/projects/{projectId}/items` | `tumpel_project_add_items` |
+| Remove an item from a project | `Projects_removeItem` | `DELETE /v1/projects/{projectId}/items/{itemId}` | `tumpel_project_remove_item` |
+| Create an item | `Items_create` | `POST /v1/items` | `tumpel_item_create` |
+| Edit an item | `Items_patch` | `PATCH /v1/items/{itemId}` | `tumpel_item_patch` |
+| Transition an item | `Items_transition` | `POST /v1/items/{itemId}/transitions` | `tumpel_item_transition` |
+| Assign or transfer an owner or foreman | `Items_assign` | `PUT /v1/items/{itemId}/assignment` | `tumpel_item_assign` |
+| Start an agent on an item | `Items_startAgent` | `POST /v1/items/{itemId}/agent` | `tumpel_item_start_agent` |
+| Append a note | `Notes_append` | `POST /v1/items/{itemId}/notes` | `tumpel_note_append` |
+| Add a reference | `References_add` | `POST /v1/items/{itemId}/references` | `tumpel_reference_add` |
+| Remove a reference | `References_remove` | `DELETE /v1/items/{itemId}/references/{referenceId}` | `tumpel_reference_remove` |
+| Ask a question | `Questions_ask` | `POST /v1/questions` | `tumpel_question_ask` |
+| Answer a question | `Questions_answer` | `PUT /v1/questions/{questionId}/answer` | `tumpel_question_answer` |
+| Reply in a thread | `Questions_reply` | `POST /v1/questions/{questionId}/replies` | `tumpel_question_reply` |
+| Withdraw a question | `Questions_withdraw` | `POST /v1/questions/{questionId}/withdraw` | `tumpel_question_withdraw` |
+| Mark a thread read | `Questions_markRead` | `POST /v1/questions/{questionId}/read` | `tumpel_question_mark_read` |
+| Decide | `Decisions_decide` | `PUT /v1/questions/{questionId}/decision` | `tumpel_decision_decide` |
+| Transfer the Driver seat | `DriverSeat_transfer` | `POST /v1/driver-seat/transfer` | `tumpel_driver_seat_transfer` |
+| Give or take the Driver grant | `DriverGrants_create`, `DriverGrants_delete` | `POST /v1/driver-grants`, `DELETE /v1/driver-grants/{driverGrantId}` | `tumpel_driver_grant_create`, `_delete` |
+
+Each CLI command follows the surface naming: `tumpel item start-agent`, `tumpel driver-seat transfer`. The table adds 30 operations, which needs the owner's approval ([API](https://github.com/tumpel/control-plane/blob/main/rules/api.md) rule 4).
+
+P15: `Items_startAgent` takes `{ personaId, model, repository }`, the inputs of `Sessions_start`, on a task or an epic. It builds the brief, starts the session through the `Sessions_start` path with the brief as its first prompt, and assigns the session as owner, all in one tenant request (N6). The assign table runs as P6, and a refusal starts nothing (story 22). A story answers 422 `InvalidRequest`, because a foreman comes from a subscription.
+
+## The Driver seat and the decision queue
+
+```typespec
+union DriverGrantHolder { Member: MemberActor, ChatAgent: ChatAgentActor }
+model DriverGrant {
+  @key @visibility(Lifecycle.Read) driverGrantId: EntityId;
+  @visibility(Lifecycle.Read, Lifecycle.Create) holder: DriverGrantHolder;
+  @visibility(Lifecycle.Read) createdAt: int64;
+}
+model DriverSeat { holder: DriverGrantHolder; holderName: DisplayName; since: offsetDateTime; }
+model DriverSeatTransfer { driverGrantId: EntityId; }
+
+union QueueEntry {
+  Question: QuestionEntry,           // { kind: "Question"; questionId; enteredAt; asker: Actor; about: ItemRef; binding: Binding }
+  AssignOwner: AssignOwnerEntry,     // { kind: "AssignOwner"; enteredAt; item: ItemRef }
+  AssignForeman: AssignForemanEntry, // { kind: "AssignForeman"; enteredAt; item: ItemRef }
+}
+union Binding {
+  Unbound: Unbound,   // { kind: "Unbound" }
+  Deciding: Deciding, // { kind: "Deciding"; text: NoteText; decidedBy: Actor; boundAt: offsetDateTime; answerPosted: boolean; notePosted: boolean }
+}
+model Decision { questionId: EntityId; text: NoteText; decidedBy: Actor; answerMessageId: EntityId; noteId: EntityId; decidedAt: offsetDateTime; }
+model DecisionQueue { seat: DriverSeat; entries: QueueEntry[]; history: Decision[]; }
+model DecisionInput { text: NoteText; }
+```
+
+P16: `Decisions_list` answers open entries in D7 order and the decisions of the last 7 days, newest first (D13). Every caller reads it, and the read carries the seat so a reader without it sees the holder (D14).
+
+P17: `Questions_answer` on a thread that targets the Driver seat answers 403 `Forbidden` with the fix "Answer it with Decide" (Q6). `DriverSeat_transfer` names the destination's Driver grant. A grant that does not exist answers 404 `NotFound`. The holder or any Owner calls it (D3).
+
+P18: The candidate list is the list of Driver grants, so `DriverGrants_list` serves it, readable by the holder and every Owner. Everyone else gets 403 `Forbidden`. An agent session holds no grant, so `DriverGrants_create` refuses a `SessionActor` holder by type (D2).
+
+P19: `Decisions_decide` is one `PUT` on the question. The same text repeated by anyone with the seat returns the same `Decision`, so the operation is idempotent by content. It runs four steps, each safe to repeat:
+
+1. Read the thread from recall. It must target the Driver seat, be about an item, and read Open or Bound. A Withdrawn thread answers 409 `QuestionNotOpen`.
+2. Lock the thread in recall (P27). Recall refuses a withdrawn thread, and Decide answers 409 `QuestionNotOpen`.
+3. Bind in the tenant Durable Object: one binding per question, holding text and author, written with the seat check of P7 in one transaction. A binding with other text answers 409 `DecisionBound`, with the bound text in `detail`. A binding with the same text continues with its original author (D10).
+4. Write the missing halves. The answer goes to recall as an answer from the binding's author (P26). The Decision note gets a deterministic `noteId`, a UUID v5 of the question id ([Data modeling](https://github.com/tumpel/control-plane/blob/main/rules/data-modeling.md) rule 8), so a repeat inserts nothing.
+
+P20: The decision commits at step 3. From then on the seat holder of the moment finishes it with the bound text, and a transfer refuses only a Decide that had not bound (D3, D10). A failed step 4 fails the call, and the entry reads Deciding with the half that exists (D11, story 14).
+
+## Notes and briefs
+
+```typespec
+enum NoteKind { Supervisor: "Supervisor", Choice: "Choice", Decision: "Decision" }
+model Note {
+  @key @visibility(Lifecycle.Read) noteId: EntityId;
+  @visibility(Lifecycle.Read) itemId: EntityId;
+  @visibility(Lifecycle.Read, Lifecycle.Create) kind: NoteKind;
+  @visibility(Lifecycle.Read, Lifecycle.Create) text: NoteText;
+  @visibility(Lifecycle.Read) author: Actor;
+  @visibility(Lifecycle.Read) createdAt: int64;
+}
+model NoteCreate is Create<Note>;
+
+union TimelineEntry {
+  Note: NoteEntry,             // { entry: "Note"; note: Note }
+  Transition: TransitionEntry, // { entry: "Transition"; from: ItemState; to: ItemState; actor: Actor; at }
+  Edit: EditEntry,             // { entry: "Edit"; field: EditedField; oldValue: string; newValue: string; actor; at }
+  Assignment: AssignmentEntry, // { entry: "Assignment"; from: Ownership | Direction; to: Ownership | Direction; actor; at }
+  Reference: ReferenceEntry,   // { entry: "Reference"; change: "Added" | "Removed"; reference: Reference; actor; at }
+}
+model Brief { itemId: EntityId; text: Prompt; omittedChoiceNotes: int32; }
+```
+
+P21: `Notes_append` has no update or delete path, and no operation names a note for writing (N1). The N3 table runs as P6. `Items_listTimeline` filters by a repeatable `entry` and a repeatable note `kind`.
+
+P22: A brief is Markdown that tumpel builds on read, in N4 order: the item block (kind, title, statement, state, owner or foreman, each reference with its type, URI and live state, then every note oldest first with kind, author and time), then one block per ancestor, nearest first (kind, title, statement, its Supervisor and Decision notes oldest first). The size limit is the `Prompt` limit of 100,000 characters, because a brief becomes a session's first prompt. Over it, the brief drops the item's Choice notes oldest first and states the count in `omittedChoiceNotes` and in its text. A brief still over the limit answers 413 `BriefTooLarge`, naming its size and the limit (N5). `Items_getBrief` and `Items_startAgent` call one builder, so both get the same text (N6).
+
+## References
+
+```typespec
+enum ReferenceType { Implements: "Implements", Blocks: "Blocks", Reviews: "Reviews", Mentions: "Mentions" }
+union ReferenceTarget {
+  Issue: IssueTarget,             // { target: "Issue"; uri: HttpUrl; repository: RepositoryUrl; number: int32 }
+  PullRequest: PullRequestTarget, // { target: "PullRequest"; uri; repository; number }
+  File: FileTarget,               // { target: "File"; uri }
+  Doc: DocTarget,                 // { target: "Doc"; uri }
+  Item: ItemTarget,               // { target: "Item"; uri; itemId: EntityId }
+}
+model Reference { @key referenceId: EntityId; itemId: EntityId; type: ReferenceType; target: ReferenceTarget; createdBy: Actor; createdAt: int64; }
+model ReferenceAdd { type: ReferenceType; uri: HttpUrl; }
+
+union TargetState {
+  Issue: IssueState,             // { target: "Issue"; state: "Open" | "Completed" | "NotPlanned" }
+  PullRequest: PullRequestState, // { target: "PullRequest"; state: "Draft" | "Open" | "Merged" | "Closed"; review: "None" | "ChangesRequested" | "Approved" }
+  File: FileState,               // { target: "File" }, also for a doc (R3)
+  Item: ItemTargetState,         // { target: "Item"; state: ItemState }
+  Unknown: UnknownState,         // { target: "Unknown"; lastKnown: KnownTargetState; readAt: offsetDateTime }
+}
+model ReferenceView { reference: Reference; state: TargetState; }
+model ReferenceRollup {
+  implements: ImplementsNone | ImplementsCounted; // Counted: { implemented: int32; total: int32; readyToClose: boolean }
+  blocks: int32;
+  review: ReviewNone | ReviewState;               // the first that holds, per R1
+}
+```
+
+P23: `References_add` classifies the URI once, by shape: `github.com/<owner>/<repo>/issues/<n>` is an issue, `/pull/<n>` a pull request, `/blob/` or `/tree/` a file, a P4 item URI an item, and any other `https` URI a doc. A type that does not accept the target kind, such as a file as implements, answers 422 `InvalidRequest` (R1). The `referenceId` is a UUID v5 of item, type and URI, so adding the same link twice answers the existing reference.
+
+P24: Tumpel resolves a GitHub target with the tenant's GitHub App installation tokens and an item target from the tenant database. `References_add` reads the target once. A target it cannot read, such as a repository with no installation, answers 422 `InvalidRequest` with the fix "Install the GitHub App on the repository." A later read that fails answers `Unknown` with the last known state (R3). `References_searchTargets` searches items by title and the installation's issues and pull requests, and filters by the target kinds `type` accepts. When and where live state is cached belongs to part 2.
+
+## Question and answer protocol
+
+### The envelope
+
+P25: Every message is one JSON envelope. Recall stores it and tumpel stores none of it (Q1).
+
+```json
+{
+  "messageId": "msg_2f9c",
+  "threadId": "msg_2f9c",
+  "kind": "question",
+  "sender": "https://dash.example/t/ten_1/sessions/ses_8",
+  "target": "https://dash.example/t/ten_1/driver-seat",
+  "about": "https://dash.example/t/ten_1/items/itm_4",
+  "body": "Ship CSV first and PDF next week? 1. Yes (recommended) 2. No",
+  "createdAt": "2026-12-04T10:00:00Z"
+}
+```
+
+1. `threadId` is the question's `messageId`. The API's `questionId` is the same value.
+2. `kind` is `question`, `answer` or `reply`. An answer and a reply carry `threadId` and no `about`. `about` is optional on a question.
+3. `target` on an answer is the asker. On a reply it is the other party of the thread: the asker when the target replies, and the question's target when anyone else does.
+4. Every field is a URI, an id or text. No field names a tumpel table, operation or state, so any system that speaks the envelope takes part.
+
+`about` replaces nothing in recall: recall's existing `subject` stays the message's title line, and the envelope uses `about` to keep the two apart. Tumpel sets `sender` from the authenticated caller through P4 (Q3) and never sends `session_id`.
+
+### Wire format
+
+P26: Tumpel reaches recall's inbox with the access token of the tenant's recall connector ([RFC: Connectors](RFC-TUM-Connectors.md)). Each tumpel operation is one recall call:
+
+| Tumpel operation | Recall call | Recall answers |
+| ---------------- | ----------- | -------------- |
+| `Questions_ask` | `POST /v2/inbox` with `kind: "question"`, `sender`, `target`, `about`, `body` | The envelope |
+| `Questions_answer`, Decide step 4 | `POST /v2/inbox` with `kind: "answer"`, `question_id`, `sender`, `target`, `body` | The envelope. A repeat with the same `sender` and `body` answers the existing answer. Any other second answer is 409. Withdrawn is 409 |
+| `Questions_reply` | `POST /v2/inbox` with `kind: "reply"`, `question_id`, `sender`, `target`, `body` | The envelope. Withdrawn is 409. A reply before the answer is accepted (D12) |
+| `Questions_withdraw` | `POST /v2/inbox/{id}/withdraw` with `sender` | The thread. Bound or answered is 409 |
+| Decide step 2 | `POST /v2/inbox/{id}/bind` | The thread. A repeat on a bound thread succeeds. Withdrawn or answered by another party is 409 |
+| `Questions_get` | `GET /v2/inbox/{id}` | The question, its answer, its replies oldest first, `state` (`Open`, `Bound`, `Answered`, `Withdrawn`) and `closedAt` |
+| `Questions_list`, `Decisions_list` | `GET /v2/inbox?kind=question&party=<uri>&state=` | Thread summaries |
+
+An answer and a reply are both posts with `question_id`. `kind` alone decides which one a post is, and `reply_to` stays for plain messages. That is the answer and reply wire format the #9 ruling deferred. Recall authorises the posting account and keeps `sender` and `target` as unchecked labels, as it keeps `sender` today. Tumpel checks Q6, Q8 and G2 before it posts.
+
+P27: A bound thread blocks a direct withdrawal. `bind` moves an Open thread to Bound, and recall refuses `withdraw` on a Bound thread whoever sends it. The answer moves it to Answered. Only Decide binds, and only on a thread that targets the Driver seat. A withdrawal that reaches recall first moves the thread to Withdrawn, the bind gets 409, and Decide answers `QuestionNotOpen` (Q8).
+
+P28: Recall keeps an open or bound thread with no expiry and no eviction (recall change 6). It keeps an answered or withdrawn thread for 30 days after its last message, recall's inbox retention counted from that point, and marking it read never evicts it. After that, `Questions_get` answers 404 `NotFound`. The Decision note keeps the decision on the item for good, and the 7-day decision history (D13) falls inside the 30 days.
+
+### Deliveries
+
+P29: Recall sends two events, each signed per [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md): headers `webhook-id`, `webhook-timestamp` and `webhook-signature` (`v1,` and the base64 HMAC-SHA256 of `<webhook-id>.<webhook-timestamp>.<body>` under the `whsec_` secret).
+
+| Event | Sent when | Body |
+| ----- | --------- | ---- |
+| `answer.posted` | Once per answer | `{ "type": "answer.posted", "timestamp", "data": { "questionId", "answerId" } }` |
+| `reply.posted` | Once per reply posted after the answer, each with its own `webhook-id` | `{ "type": "reply.posted", "timestamp", "data": { "questionId", "replyId" } }` |
+
+A payload carries ids only, as tumpel's own events do ([RFC: Events D1](RFC-TUM-Events.md#event-catalogue)). The receiver reads the thread for the rest. A redelivery keeps the original `webhook-id` and body.
+
+P30: Tumpel's receiver is `POST /recall/webhook/{tenantId}` on the API Worker, outside `/v1`, beside the GitHub webhook. Following recall's documented client steps, tumpel lists `GET /v2/webhooks` before the tenant's first question and registers the receiver with `POST /v2/webhooks` and `events: ["answer.posted", "reply.posted"]` when none exists. Recall returns the secret once, and tumpel keeps it with the connector's credential. Part 2 says where.
+
+P31: The receiver verifies the signature, refuses a `webhook-timestamp` more than 5 minutes from now with 400, and acts once per `webhook-id` (Q4). It reads the thread. When the asker is an agent session of the tenant and the event's message is not the asker's own, it sends the session one turn through the path of `Turns_send`, queued behind its running turn (Q7). The turn's prompt names the thread URI, the `about` item and the new message. Tumpel builds no Q&A-specific outbound webhook. The layer's tenant events reach outside receivers through the existing webhook endpoints ([RFC: Events D7](RFC-TUM-Events.md#webhooks)), defined in part 2.
+
+### Recall work
+
+Each row is a change to recall's published contract. Recall designs how it builds each one.
+
+| # | Product change | Work in recall |
+| - | -------------- | -------------- |
+| RW1 | 1 | Accept `target` on a question, store it as a label, and filter the inbox read by `party` (sender or target) |
+| RW2 | 2 | Accept a question without `session_id` |
+| RW3 | 3 | `POST /v2/inbox/{id}/withdraw`: Open to Withdrawn, final; refuse an answer or a reply to a withdrawn thread |
+| RW4 | 4 | `kind: "answer"` and `kind: "reply"` with `question_id`; one answer per question, an identical repeat answers the existing one |
+| RW5 | 5 | `reply.posted`, one signed delivery per reply after the answer, with its own `webhook-id`; add it to the OpenAPI `webhooks` map |
+| RW6 | 6 | No expiry or eviction for an Open or Bound thread; 30 days after the last message for a closed one (P28) |
+| RW7 | 3, with Q8 | `POST /v2/inbox/{id}/bind`: Open to Bound; refuse `withdraw` on Bound (P27) |
+| RW8 | 1 | Return `state` and `closedAt` on a thread read, and accept `about` |
+
+RW7 and RW8 make explicit what changes 3 and 1 already require. They add no product behaviour.
+
+## Problems
+
+The new codes join `ProblemCode`. Every refusal names the rule in words in `detail` and the fix in `fix` ([Errors](https://github.com/tumpel/control-plane/blob/main/rules/errors.md) rule 7).
+
+| Code | Status | When |
+| ---- | ------ | ---- |
+| `DriverSeatRequired` | 403 | A Driver action from a caller without the seat, or from a turn token (P7). `detail` names the holder |
+| `InvalidTransition` | 409 | The state table does not list the transition (S6) |
+| `ItemDone` | 409 | A transition, edit or transfer of a Done item (S7) |
+| `InheritedMembership` | 409 | Removing an item held through an ancestor (W3). `detail` names it |
+| `ProjectArchived` | 409 | Adding to or removing from an archived project (W4) |
+| `QuestionNotOpen` | 409 | Answering, replying, deciding or withdrawing on a thread whose state forbids it. `detail` names the state |
+| `DecisionBound` | 409 | Decide with text other than the bound text (D10). `detail` holds it |
+| `BriefTooLarge` | 413 | A brief over the limit after it drops Choice notes (N5) |
+| `RecallUnavailable` | 503 | Recall failed or timed out after 10 s. The operation fails, and the client retries per `Retry-After` |
+
+Existing codes cover the rest: `Forbidden` for every other actor rule (P9), `InvalidRequest` for shape and parent rules, `NotFound`, and `Conflict` for a stale `itemVersion`.
+
+## Control-plane storage and events
+
+Part 2 fills this section: the tenant tables, the binding and read-marker records, the delivery dedupe, live reference state, the event catalogue and its append points, the seat moves of D4, the withdrawals of Q8, and the stall timing of T3.
+
+## Dashboard rendering
+
+Part 2 fills this section: how the views of [Project-management views](pm-layer-ux.md) read these operations and the event stream.
+
+## FAQ
+
+### Why does Decide lock the thread in recall?
+
+A sender can withdraw straight in recall. The lock makes recall refuse that withdrawal once the decision is bound, so a bound decision always finishes (P27).
+
+### Why is an answer a post with `kind` and not its own endpoint?
+
+Recall already posts every message on one route with `kind`. An answer differs only in its uniqueness rule (P26).
+
+### Why no operation for the projects that hold an item?
+
+`Items_get` returns them with their ancestors, and API rule 2 forbids a second read of the same data (P13).
+
+### Can an agent session decide?
+
+No. A Driver action with a turn token answers `DriverSeatRequired` (P7).
+
+### What does tumpel keep of a thread?
+
+Its id, inside a binding, a read marker or a Decision note. The text stays in recall (P25, part 2).
+
+## Appendix of terms
+
+| Term | Meaning |
+| ---- | ------- |
+| Envelope | The JSON shape of every question, answer and reply |
+| Binding | The text and author a Decide fixes before it writes |
+| Bound thread | A recall thread locked by a binding; recall refuses its withdrawal |
+| Driver action | A write that only the seat allows the caller to make (P7) |
+| Receiver | Tumpel's endpoint for recall's deliveries |
