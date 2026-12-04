@@ -7,6 +7,7 @@ Design and product docs for Tumpel.
 - [Dashboard requirements](dashboard.md)
 - [GitHub connections](github-multi-install.md)
 - [Repository picker](repository-picker.md)
+- [Project-management views](pm-layer-ux.md)
 - [Triggers: product review and configuration UX](triggers.md)
 
 ## Guides
