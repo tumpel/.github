@@ -21,8 +21,8 @@
 <text x="32" y="640" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#888888" text-anchor="start">Add a note</text>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
 </g>
 <g transform="translate(342.0 80.0) scale(0.45)">
 <rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
@@ -34,8 +34,8 @@
 <rect x="20" y="392" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
 </g>
 <g transform="translate(534.0 80.0) scale(0.45)">
 <rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
@@ -50,8 +50,8 @@
 <text x="170" y="241" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#555555" text-anchor="start">Report an issue</text>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
 </g>
 <text x="20" y="606.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Inbox</text>
 <g transform="translate(150.0 444.0) scale(0.45)">
@@ -68,8 +68,8 @@
 <text x="180.0" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="middle">Questions sent to you land here.</text>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
 </g>
 <g transform="translate(342.0 444.0) scale(0.45)">
 <rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
@@ -87,8 +87,8 @@
 <rect x="20" y="392" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
 </g>
 <g transform="translate(534.0 444.0) scale(0.45)">
 <rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
@@ -109,8 +109,8 @@
 <text x="170" y="241" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#555555" text-anchor="start">Report an issue</text>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Decisions  3</text>
 </g>
 <text x="20" y="970.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
 <g transform="translate(150.0 808.0) scale(0.45)">
@@ -120,26 +120,25 @@
 <rect x="210" y="34" width="130" height="30" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
 <text x="275.0" y="54.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer seat</text>
 <text x="180.0" y="182" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222222" text-anchor="middle">No decisions waiting</text>
-<text x="180.0" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="middle">Decided this week (3)  &gt;</text>
+<text x="180.0" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="middle">History, last 7 days (3)  &gt;</text>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  3</text>
 </g>
 <g transform="translate(342.0 808.0) scale(0.45)">
 <rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
 <rect x="140.0" y="10" width="80" height="8" rx="4" fill="#dddddd" stroke="#dddddd" stroke-width="1"/>
 <text x="20" y="56" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
-<rect x="210" y="34" width="130" height="30" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
-<text x="275.0" y="54.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer seat</text>
+<rect x="210" y="34" width="130" height="30" rx="4" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="20" y="122" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="20" y="212" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="20" y="302" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="20" y="392" width="320" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  3</text>
 </g>
 <g transform="translate(534.0 808.0) scale(0.45)">
 <rect x="0" y="0" width="360" height="720" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
@@ -156,7 +155,7 @@
 <text x="170" y="241" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#555555" text-anchor="start">Report an issue</text>
 <line x1="0" y1="654" x2="360" y2="654" stroke="#bbbbbb" stroke-width="1"/>
 <text x="60.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Board</text>
-<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  3</text>
-<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  2</text>
+<text x="180.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#555555" text-anchor="middle">Inbox  4</text>
+<text x="300.0" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Decisions  3</text>
 </g>
 </svg>

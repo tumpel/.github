@@ -87,13 +87,12 @@
 <rect x="450" y="12" width="130" height="30" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
 <text x="515.0" y="32.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer seat</text>
 <text x="300.0" y="160" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#222222" text-anchor="middle">No decisions waiting</text>
-<text x="300.0" y="184" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="middle">Decided this week (3)  &gt;</text>
+<text x="300.0" y="184" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#555555" text-anchor="middle">History, last 7 days (3)  &gt;</text>
 </g>
 <g transform="translate(480.0 560.0) scale(0.5)">
 <rect x="0" y="0" width="600" height="400" rx="8" fill="#ffffff" stroke="#555555" stroke-width="2"/>
 <text x="20" y="34" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#222222" text-anchor="start">Decisions</text>
-<rect x="450" y="12" width="130" height="30" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
-<text x="515.0" y="32.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#222222" text-anchor="middle">Transfer seat</text>
+<rect x="450" y="12" width="130" height="30" rx="4" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="20" y="100" width="560" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="20" y="190" width="560" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
 <rect x="20" y="280" width="560" height="76" rx="6" fill="#eeeeee" stroke="#eeeeee" stroke-width="1"/>
