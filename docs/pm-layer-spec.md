@@ -270,7 +270,7 @@ model DecisionQueue { seat: DriverSeat; entries: QueueEntry[]; history: Decision
 model DecisionInput { text: NoteText; }
 ```
 
-P16: `Decisions_list` answers open entries in D7 order: recall's open questions to the seat with no binding, every incomplete binding and the assign entries. History lists the decisions completed in the last 7 days, newest first by the time the second half committed (D13). Every caller reads it, and the read carries the seat so a reader without it sees the holder (D14).
+P16: `Decisions_list` answers open entries in D7 order: recall's open questions to the seat with no binding, every incomplete binding and the assign entries. Open entries leave out questions in `seat_withdrawals` and questions covered by a `party_closures` cutoff, whatever recall shows. History lists the decisions completed in the last 7 days, newest first by the time the second half committed (D13). Every caller reads it, and the read carries the seat so a reader without it sees the holder (D14).
 
 P17: `Questions_answer` on a thread that targets the Driver seat answers 403 `Forbidden` with the fix "Answer it with Decide" (Q6). `DriverSeat_transfer` names the destination's Driver grant. A grant that does not exist answers 404 `NotFound`. The holder or any Owner calls it (D3).
 
@@ -279,7 +279,7 @@ P18: The candidate list is the list of Driver grants, so `DriverGrants_list` ser
 P19: `Decisions_decide` is one `PUT` on the question. The binding row in the tenant database is the decision's only lock and its one owner of truth. Every question to the seat, and every withdrawal of one, passes through tumpel (P27), so the tenant Durable Object orders the binding against both. After the seat check of P7, Decide runs these steps, each safe to repeat:
 
 1. Resolve. With a binding of the same text, Decide goes to step 3 whatever the thread's state. With other text, it answers 409 `DecisionBound` with the bound text in `detail` (D10).
-2. Bind. With no binding, Decide reads the thread from recall. It must target the seat, be about an item and read Open, or it answers 409 `QuestionNotOpen`. One transaction then re-checks the seat, refuses when `seat_withdrawals` holds the question, and inserts the binding: `decisionId`, author, text (P34), asker, item and the question's `createdAt`. That transaction is the commit point.
+2. Bind. With no binding, Decide reads the thread from recall. It must target the seat, be about an item and read Open, or it answers 409 `QuestionNotOpen`. One transaction then re-checks the seat, refuses when `seat_withdrawals` holds the question, refuses with 409 `QuestionNotOpen` (Withdrawn) when the question's sender has a `party_closures` row whose cutoff is after the question's `createdAt`, and inserts the binding: `decisionId`, author, text (P34), asker, item and the question's `createdAt`. That transaction is the commit point.
 3. Finish. Decide posts the answer to recall with `idempotency_key` set to the `decisionId`, acting as the seat with the binding's author (P25a), and records it in `decision_answers`. Recall answers a repeated key with the existing answer. Decide then inserts the Decision note with `noteId` equal to the `decisionId`, with its event, so a repeat inserts nothing.
 
 P20: From the commit point on, the seat holder of the moment finishes the decision with the bound text, and a transfer refuses only a Decide that had not bound (D3, D10). Until both halves exist, the binding is an open queue entry at its question's `createdAt`, whatever recall shows (D11, story 14). A failed step 3 fails the call, and a repeat finishes it. Recall holds nothing for a decision.
@@ -356,7 +356,8 @@ P25: Every message is one JSON envelope. Recall stores it and tumpel stores none
   "messageId": "msg_2f9c",
   "threadId": "msg_2f9c",
   "kind": "question",
-  "sender": "https://dash.example/t/ten_1/sessions/ses_8",
+  "party": "https://dash.example/t/ten_1/sessions/ses_8",
+  "author": "https://dash.example/t/ten_1/sessions/ses_8",
   "target": "https://dash.example/t/ten_1/driver-seat",
   "about": "https://dash.example/t/ten_1/items/itm_4",
   "body": "Ship CSV first and PDF next week? 1. Yes (recommended) 2. No",
@@ -369,17 +370,17 @@ P25: Every message is one JSON envelope. Recall stores it and tumpel stores none
 3. `target` on an answer is the asker. On a reply it is the other party of the thread: the asker when the target replies, and the question's target when anyone else does.
 4. Every field is a URI, an id or text. No field names a tumpel table, operation or state, so any system that speaks the envelope takes part.
 
-`about` replaces nothing in recall: recall's existing `subject` stays the message's title line, and the envelope uses `about` to keep the two apart. Tumpel sets `sender` from the authenticated caller through P4 (Q3) and never sends `session_id`.
+`about` replaces nothing in recall: recall's existing `subject` stays the message's title line, and the envelope uses `about` to keep the two apart. The envelope's sender travels as the wire fields `party` and `author` (P25a). Tumpel sets both from the authenticated caller through P4 (Q3) and never sends `session_id`.
 
 P25a: Envelope URIs are labels. Recall authorizes each mutation against a verified acting party in the tenant's recall scope:
 
-1. Tumpel's recall connector credential is the verified authority for the tenant's URI prefix, `https://<dashboard>/t/<tenantId>/`. Recall accepts an acting party under that prefix only on that credential, and any other credential acts as the one party it was issued to. Every message from or to a tenant party, and every change to one, therefore passes through tumpel.
-2. A post carries `party`, the acting party recall checks, and `author`, a label naming who wrote it. On a thread to the Driver seat the holder acts as the seat: `party` is the seat URI and `author` the member or chat agent (Q3, D10). Elsewhere both name the caller.
+1. The verified authority for the tenant's URI prefix, `https://<dashboard>/t/<tenantId>/`, is a separate recall grant, the questions credential. The recall connector's setup step authorizes it, and the tenant Durable Object keeps it sealed. No dispatch grant names it and `ConnectorTokens_fetch` never serves it, so it never reaches a box ([RFC: Connectors D9](RFC-TUM-Connectors.md#token-endpoint)). Recall accepts a message only on that credential when its acting party or its `target` is under the prefix: a question, answer, reply or withdrawal addressed to a tenant party as well as one sent by it. Any other credential acts as the one party it was issued to. The client and scope mechanics are recall work (RW7).
+2. A post carries `party`, the acting party recall checks, and `author`, a label naming who wrote it. The caller acts as the seat only when P7 classes the write as a Driver action: `party` is then the seat URI and `author` the member or chat agent (Q3, D10). When the caller's own party is the thread's sender or target, it acts as itself, and both fields name the caller.
 3. Recall accepts an answer only from the target's party, a withdrawal only from the sender's and a reply from either. It records `party` and `author` on each message.
 
 ### Wire format
 
-P26: Tumpel reaches recall's inbox with the access token of the tenant's recall connector ([RFC: Connectors](RFC-TUM-Connectors.md)). Each tumpel operation is one recall call, and every filter runs in recall's query before it pages:
+P26: Tumpel reaches recall's inbox with the questions credential (P25a). Each tumpel operation is one recall call, and every filter runs in recall's query before it pages:
 
 | Tumpel operation | Recall call | Recall answers |
 | ---------------- | ----------- | -------------- |
@@ -391,11 +392,11 @@ P26: Tumpel reaches recall's inbox with the access token of the tenant's recall 
 | `Questions_list` | `GET /v2/inbox?kind=question&party=<uri>&box=<to-me\|from-me\|answered>&about=<uri>&target=<uri>` | Thread summaries, oldest first, 100 a page. `party` repeats for the reader and, while the reader holds it, the seat. Recall buckets each thread (Q9) and sets `unread` by the party the thread takes part with |
 | `Questions_markRead` | `POST /v2/inbox/{id}/read` with that same party | Nothing |
 | `Decisions_list` | `GET /v2/inbox?kind=question&target=<seat uri>&state=Open` | Thread summaries, merged with incomplete bindings (P16) |
-| `Members_remove`, archiving a session (P40) | `POST /v2/inbox/close-party` with `party` and `keep`, the questions with a binding | One write in recall. From then on every open thread to or from the party reads Withdrawn, with or without `about`, except those kept. A repeat succeeds |
+| `Members_remove`, archiving a session (P40) | `POST /v2/inbox/close-party` with `party` and `before`, the cutoff from `party_closures` | One write in recall. From then on every thread to or from the party that was open at the cutoff reads Withdrawn, with or without `about`. A repeat succeeds |
 
 `Questions_answer` sets `idempotency_key` to a UUID v5 of the question id and the caller's URI. An answer and a reply are both posts with `question_id`. `kind` alone decides which one a post is, and `reply_to` stays for plain messages. That is the answer and reply wire format the #9 ruling deferred.
 
-P26a: A recall refusal reaches the caller as that refusal, on the connector's existing failure path. A missing or expired recall credential answers `NoCredential` or `CredentialExpired`. A 404 answers `NotFound`, and each 409 of the table its own code. A 429 answers 429 with recall's `Retry-After`, and a 503 with `Retry-After` answers 503 `RecallUnavailable` with it. Any other status, or no answer within 10 s, answers 503 `RecallUnavailable` without `Retry-After`, with recall's status in `detail`. The control plane never retries. A client retries only a retryable status (429, or 503 with `Retry-After`) on an operation safe to repeat (every read, `Questions_answer`, `Questions_withdraw`, `Questions_markRead`, `Decisions_decide`), with exponential backoff and a hard stop after 10 retries ([Storage](https://github.com/tumpel/control-plane/blob/main/rules/storage.md) rule 4). A timed-out `Questions_ask` or `Questions_reply` may have posted, so its `fix` tells the caller to read the thread first.
+P26a: A recall refusal reaches the caller as that refusal, on the connector's existing failure path. A missing or expired recall credential answers `NoCredential` or `CredentialExpired`, and recall's 401 and 403 take the connector's existing typed auth failures (`CredentialExpired`, `ConnectorAuthRefused`), never `RecallUnavailable`. A 404 answers `NotFound`, and each 409 of the table its own code. A 429 answers 429 with recall's `Retry-After`, and a 503 with `Retry-After` answers 503 `RecallUnavailable` with it. Any other status answers 503 `RecallUnavailable` without `Retry-After`, with recall's status in `detail`. A deadline or network failure takes the connector's existing handling. The control plane never retries. A client retries only a retryable status (429, or 503 with `Retry-After`) on an operation safe to repeat (every read, `Questions_answer`, `Questions_withdraw`, `Questions_markRead`, `Decisions_decide`), with exponential backoff and a hard stop after 10 retries ([Storage](https://github.com/tumpel/control-plane/blob/main/rules/storage.md) rule 4). A timed-out `Questions_ask` or `Questions_reply` may have posted, so its `fix` tells the caller to read the thread first.
 
 P27: Every question to the Driver seat comes through tumpel: D8 limits it to an item subject, which only tumpel checks, and P25a lets only tumpel act for a tenant party. `Questions_withdraw` on a seat question first inserts a `seat_withdrawals` row, refused when a binding exists, then calls recall. Decide's bind is refused when that row exists (P19). Whichever commits first wins (Q8). A failed recall call fails the withdrawal, and a repeat resumes it from its row.
 
@@ -419,10 +420,10 @@ P30: Tumpel's receiver is `POST /recall/webhook/{tenantId}` on the API Worker, o
 
 1. The step that commits the recall connector's credential registers the receiver with `POST /v2/webhooks` and the five events when `recall_receivers` holds none, and commits the returned secret before it answers. `Questions_ask` answers 409 `NoCredential` until that row exists.
 2. Recall returns the secret once. When the answer is lost, the next setup lists `GET /v2/webhooks`, deletes this URL's registration that has no committed secret, and registers again. The receiver refuses every delivery while no secret is committed.
-3. Replacing or reauthorizing the credential for the same recall account keeps the registration, its secret and its delivery log, so outstanding deliveries keep their ids (Q4). `Connectors_delete` deletes the registration and the row, which ends the tenant's questions integration.
-4. `signedWebhook` admits the route with the GitHub route. The Worker reads the secret with a Tenant API read outside the rate wrapper, verifies the signature and refuses a `webhook-timestamp` more than 5 minutes from now with 400. Only then does it charge `WEBHOOK_RATE` once and pass the delivery on, so an unsigned request spends no tenant's quota.
+3. Replacing or reauthorizing the credential for the same recall account keeps the registration, its secret and its delivery log, so outstanding deliveries keep their ids (Q4). A replacement for another account, by `recall_receivers.recall_account`, answers 409 with the fix "Disconnect the recall connector first". `Connectors_delete` deletes the registration and the row, which ends the tenant's questions integration and is the explicit reset.
+4. `signedWebhook` admits the route with the GitHub route. Before the secret lookup, the Worker applies the existing ingress limiter, keyed by source and `tenantId`. It then reads the secret with a Tenant API read outside the rate wrapper, verifies the signature and refuses a `webhook-timestamp` more than 5 minutes from now with 400. Only then does it charge `WEBHOOK_RATE` once and pass the delivery on, so an unsigned request spends no tenant's quota.
 
-P31: A verified delivery is the only path that appends `ThreadChanged`. Tumpel's own recall calls append nothing, so each recall mutation gives one event whichever client made it. In one transaction the tenant reads the thread, updates `open_questions` (P32), appends `ThreadChanged` (or `ThreadsClosed` for `party.closed`) and wakes the asker:
+P31: A verified delivery is the only path that appends `ThreadChanged`, and tumpel's own recall calls append nothing. `ThreadChanged` and `ThreadsClosed` are invalidations carrying ids only, and event consumers already tolerate a repeat. The receiver reads the thread, with its `version`, outside the transaction. One transaction then updates `open_questions` (P32) only when the version advances past its `source_version`, appends `ThreadChanged` (or `ThreadsClosed` for `party.closed`) and wakes the asker:
 
 1. `Questions_ask` from an agent session writes the thread's `agent_thread_cursors` row with `woken_through` 0.
 2. For an answer or a reply whose `party` is the thread's other party, at position n in the thread, with n above `woken_through`, the tenant queues the session one turn through the path of `Turns_send`, behind its running turn (Q7). The turn holds every message after `woken_through` up to n, and the transaction sets `woken_through` to n.
@@ -439,11 +440,11 @@ Each row is a change to recall's published contract. Recall designs how it build
 | RW2 | 2 | Accept a question without `session_id` |
 | RW3 | 3 | `POST /v2/inbox/{id}/withdraw`: Open to Withdrawn, final; refuse an answer or a reply to a withdrawn thread |
 | RW4 | 4 | `kind: "answer"` and `kind: "reply"` with `question_id`; one answer per question; a repeated `idempotency_key` answers the existing answer |
-| RW5 | 5 | `reply.posted`, one signed delivery per reply after the answer; a redelivery keeps `webhook-id` and body with a fresh, signed timestamp |
+| RW5 | 5 | `reply.posted`, one signed delivery per reply after the answer; a redelivery keeps `webhook-id` and body with a fresh, signed timestamp. Recall retries each delivery with exponential backoff and stops hard after 10 attempts (Storage rule 4) |
 | RW6 | 6 | No expiry or eviction for an Open thread; 30 days after the last message for a closed one |
-| RW7 | 1, 3, 4 | P25a's party authorization, with `party` and `author` per message; `state`, `closedAt` and `about` on a thread |
-| RW8 | Q8 | `close-party`: one write that withdraws every open thread to or from a party except those kept, and one `party.closed` delivery |
-| RW9 | T3 | `question.posted` and `question.withdrawn` deliveries |
+| RW7 | 1, 3, 4 | P25a's party authorization and the questions credential, with `party` and `author` per message; `state`, `closedAt`, `about` and `version`, a counter recall bumps on every change, on a thread |
+| RW8 | Q8 | `close-party`: one write that withdraws every thread to or from a party open at `before`, and one `party.closed` delivery. Recall accepts one keyed answer on a thread `close-party` withdrew, only on the questions credential, and the thread then reads Answered. Tumpel posts one only for a binding committed before the cutoff (P19), so the bound set is fixed at the cutoff and never sent |
+| RW9 | T3 | `question.posted` and `question.withdrawn` deliveries, retried as in RW5 |
 
 RW7 to RW9 make explicit what changes 1 to 6, Q8 and T3 already require. They add no product behaviour.
 
@@ -461,9 +462,22 @@ The new codes join `ProblemCode`. Every refusal names the rule in words in `deta
 | `QuestionNotOpen` | 409 | Answering, replying, deciding or withdrawing on a thread whose state forbids it. `detail` names the state |
 | `DecisionBound` | 409 | Decide with text other than the bound text (D10). `detail` holds it |
 | `BriefTooLarge` | 413 | A brief over the limit after it drops Choice notes (N5) |
-| `RecallUnavailable` | 503 | Recall answered 503, a status P26a does not map, or nothing within 10 s. It carries recall's `Retry-After` when recall sent one |
+| `RecallUnavailable` | 503 | Recall answered 503 or a status P26a does not map. It carries recall's `Retry-After` when recall sent one |
 
 Existing codes cover the rest: `Forbidden` for every other actor rule (P9), `InvalidRequest` for shape and parent rules, `NotFound`, and `Conflict` for a stale `itemVersion`.
+
+## Deferred to implementation
+
+The implementing issues settle these points from the round 3 ruling. Each names its area.
+
+1. Ruling 5 (partial), control plane: how `Members_remove` orders its `party_closures` row against a concurrent central membership change.
+2. Ruling 7, control plane: the wake turn's body bound. Past the `Prompt` limit, the turn names the message ids and tells the agent to read the thread.
+3. Ruling 8, control plane: when no `agent_thread_cursors` row exists, the receiver creates it from the thread's verified question party, if that party is a session of the tenant.
+4. Ruling 9 (partial), control plane: refreshing the `open_questions` row on `Questions_get`.
+5. Ruling 11, control plane: Finish checks `decision_answers` before it posts. A lost response retried more than 30 days after the answer fails fast with `QuestionNotOpen`.
+6. Ruling 12, control plane: the serialised bind transaction re-reads `decision_bindings` and, on finding a row, continues at P19 step 1.
+7. Ruling 14, control plane: the GitHub resolver's version scheme, such as a generation reserved before the fetch.
+8. Ruling 16 (partial), control plane: the ingress limiter's parameters for the recall receiver.
 
 ## Control-plane storage and events
 
@@ -493,7 +507,7 @@ P32: Numbered migrations in `migrations/tenant` add these tables to the tenant d
 | `unreadable_targets` | `target_id`, `since` | PK and FK. A row means Unknown (R3); the typed row keeps the last known state |
 | `item_timelines` | `item_id`, `entry_count` | PK and FK to `items`. Each entry takes the next number |
 | `notes` | `note_id`, `item_id`, `seq`, `kind`, `author_uri`, `body_key`, `body_digest`, `body_size` | PK on the note, `UNIQUE (item_id, seq)`, `CHECK (kind IN ('Supervisor','Choice','Decision'))` |
-| `item_transitions`, `item_edits`, `item_assignments`, `reference_changes` | Each `TimelineEntry` variant's fields, with `item_id` and `seq` | `UNIQUE (item_id, seq)`. A value that can be absent, such as a transition's reason or the previous owner, has its own table (rule 3) |
+| `item_transitions`, `item_edits`, `item_assignments`, `reference_changes` | Each `TimelineEntry` variant's ids, with `item_id`, `seq`, and the key, digest and size of any text body | `UNIQUE (item_id, seq)`. A value that can be absent, such as a transition's reason or the previous owner, has its own table (rule 3) |
 | `driver_grants` | `driver_grant_id` | PK |
 | `driver_grant_members` | `driver_grant_id`, `principal_id` | PK on the grant, `UNIQUE (principal_id)` |
 | `driver_grant_chat_agents` | `driver_grant_id`, `grant_id`, `expires_at` | PK on the grant, `UNIQUE (grant_id)` |
@@ -501,16 +515,18 @@ P32: Numbered migrations in `migrations/tenant` add these tables to the tenant d
 | `decision_bindings` | `question_id`, `decision_id`, `author_uri`, `asker_uri`, `item_id`, `asked_at`, `text_key`, `text_digest`, `text_size` | PK on the question (D10), `UNIQUE (decision_id)`. Complete once `decision_answers` holds the question and `notes` holds the `decision_id` |
 | `decision_answers` | `question_id`, `answer_message_id` | PK and FK to `decision_bindings` |
 | `seat_withdrawals` | `question_id` | PK (P27) |
-| `open_questions` | `question_id`, `item_id`, `sender_uri`, `target_uri`, `asked_at` | PK. Open questions about a tenant item, ids and times only, written only from verified deliveries (P31) |
-| `party_closures` | `party_uri`, `requested_at` | PK. Reads leave out the party's open questions asked before `requested_at` |
+| `open_questions` | `question_id`, `item_id`, `sender_uri`, `target_uri`, `asked_at`, `source_version` | PK. Open questions about a tenant item, ids and times only, written only from verified deliveries (P31) |
+| `party_closures` | `party_uri`, `joined_at`, `requested_at` | PK on `party_uri` and `joined_at`, the membership instance, so a member who rejoins starts clean and a resume matches only the same removal. `requested_at` is the cutoff. Reads leave out the party's open questions asked before it |
 | `agent_thread_cursors` | `question_id`, `session_id`, `woken_through` | PK, FK to `sessions` (P31) |
-| `recall_receivers` | `receiver`, `recall_webhook_id`, `sealed_secret` | `receiver INTEGER PRIMARY KEY CHECK (receiver = 1)`: one per tenant. The secret is sealed with the tenant data keys and `SECRETS_KEK`, like a connector credential ([RFC: Connectors D5](RFC-TUM-Connectors.md#data-and-credentials)) |
+| `recall_receivers` | `receiver`, `recall_account`, `recall_webhook_id`, `sealed_secret` | `receiver INTEGER PRIMARY KEY CHECK (receiver = 1)`: one per tenant. The secret is sealed with the tenant data keys and `SECRETS_KEK`, like a connector credential ([RFC: Connectors D5](RFC-TUM-Connectors.md#data-and-credentials)) |
 
 `title` (200), `definition_of_done`, `outcome`, `end_condition` (4,000) and `reason` (1,000) are bounded text read with every item. Their migration carries `-- bulk-data-reviewed: bounded item text, read on every card`.
 
 P33: Each write caps what it stores, so every item keeps a fixed, small number of rows ([Storage](https://github.com/tumpel/control-plane/blob/main/rules/storage.md) rules 2 and 5): 100 references per item and 200 direct items per project. Read state lives in recall, per party (P26). A write past a cap answers 422 `InvalidRequest`, naming the cap.
 
-P34: A timeline entry commits as its row. One tenant transaction takes the item's next `seq` from `item_timelines`, inserts the entry row and appends the entry's event, so appends are linearizable by construction and no R2 object is ever shared or rewritten. A note's text and a Decision text are bodies in R2: immutable, content-addressed at `tenants/<tenantId>/bodies/<sha256>`, written before the row that names them by key, digest and size. Two writers of one body write the same bytes, and a body no row names is never read. Each entry is its own record of ids, digests and one sequence number, as an event is, and reasons and edited values are bounded text (4,000 at most) in their rows. Decide's note takes the `decisionId` as `note_id`, so a replay inserts nothing. A scenario test asserts each path's rows written (Storage rule 3): an append writes 2, a transition 4, a Decide 4.
+P34: A timeline entry commits as its row. One tenant transaction takes the item's next `seq` from `item_timelines`, inserts the entry row and appends the entry's event, so appends are linearizable by construction and no R2 object is ever shared or rewritten. Each row is metadata only: ids, `seq`, and the key, digest and size of its body, like the existing `events` table (tenant migration 0069). Every text is an immutable R2 body, content-addressed at `tenants/<tenantId>/bodies/<sha256>` and written before the row that names it: a note, a Decision text, an edited value, and the timeline copy of a reason. Two writers of one body write the same bytes, and a body no row names is never read. The item's current bounded text (`title`, statements, current `reason`) stays in SQL under the `bulk-data-reviewed` comment above. Decide's note takes the `decisionId` as `note_id`, so a replay inserts nothing. A scenario test asserts each path's rows written (Storage rule 3): an append writes 2, a transition 4, a Decide 4.
+
+P34a: Timeline rows are a named exception to [Storage](https://github.com/tumpel/control-plane/blob/main/rules/storage.md) rule 2 and ADR-010, pending owner sign-off. Rows written stay bounded per write, but rows per item are not, because notes are append-only (N1). The exception covers only metadata-only timeline rows with all text in R2.
 
 P35: `Items_listTimeline` reads the item's entries by `seq` descending, 100 a page, filtered in the query, and fetches the page's note bodies from R2. The brief reads the item's notes and its ancestors' Supervisor and Decision notes, at most three items (S1).
 
@@ -523,7 +539,7 @@ P36: Tumpel stores no rollup, no stall, no badge and no count (S13). Each read d
 | Rollup (S11, W5) | `items.state` over the descendant or content tasks |
 | Last movement | `MAX(last_movement_at)` over the item and its descendants. Every movement sets `last_movement_at` on the item it touches, in the write's transaction |
 | Needs an owner or a director | The owner tables, `story_foremen` and the foreman session's subscription state |
-| Open questions, waiting on a question | `open_questions` joined to the item's or project's full descendant set in the same query, leaving out closed parties. One output row per card: the count, and for its owner's questions the oldest one's id and time. Exact for an epic of any size |
+| Open questions, waiting on a question | `open_questions` joined to the item's or project's full descendant set in the same query, leaving out closed parties. One output row per card: the count, and for its owner's questions the oldest one's id and time. Exact as of the last applied delivery, for an epic of any size |
 | Reference rollup, waiting on | `item_references` joined to the typed target tables and `items`. `pull_request_targets.review` holds the reviews' result, so no read opens the manifest |
 | Lane counters (W7) | The cards of the page at the board's level |
 
@@ -562,7 +578,7 @@ P39: The layer appends to the tenant's existing event log in the transaction tha
 
 An outside receiver gets every event above through a webhook endpoint, and a Driver's phone gets `ThreadChanged` and `DecisionChanged` through Web Push.
 
-P40: Seat moves and Q8 withdrawals follow from existing calls. `Members_remove` and `OAuthGrants_revoke` gain a Tenant API call, `principalLeft` and `chatAgentGrantRevoked`, that moves the seat (D4). Every call that can move the seat, `DriverGrants_delete` included, carries the tenant's Owners in join order from the central database. The seat transaction applies D4's order: the earliest-joined Owner who already holds a Driver grant takes the seat, and only when no Owner holds one does the earliest-joined Owner get a grant and the seat, both in that transaction. Withdrawal on departure (Q8, story 15): `Members_remove` and the operation that archives a session commit a `party_closures` row in the tenant before any other step, then send one `close-party` (P26) with the questions that have a binding kept, so they stay finishable. A failed call fails the operation. `Members_remove` on a principal with a `party_closures` row resends `close-party` and answers as the first call did, so a repeat after a failure or a lost response resumes instead of answering `NotFound`. `close-party` is idempotent. A chat agent's grant expiry is a known deadline: when the seat moves to a chat agent, the tenant Durable Object sets its alarm for `expires_at`, and the alarm moves the seat. A deadline set by the write that creates it is the pattern of `SessionTimer`, with no scan.
+P40: Seat moves and Q8 withdrawals follow from existing calls. `Members_remove` and `OAuthGrants_revoke` gain a Tenant API call, `principalLeft` and `chatAgentGrantRevoked`, that moves the seat (D4). Every call that can move the seat, `DriverGrants_delete` included, carries the tenant's Owners in join order from the central database. The seat transaction applies D4's order: the earliest-joined Owner who already holds a Driver grant takes the seat, and only when no Owner holds one does the earliest-joined Owner get a grant and the seat, both in that transaction. Withdrawal on departure (Q8, story 15): `Members_remove` runs its central refusals (`LastOwner`) first. It and the operation that archives a session then commit a `party_closures` row in the tenant before any other step, and send one `close-party` (P26) with that row's cutoff. A binding committed before the cutoff stays finishable (RW8). A failed call fails the operation. `Members_remove` on a principal with a `party_closures` row resends `close-party` and answers as the first call did, so a repeat after a failure or a lost response resumes instead of answering `NotFound`. `close-party` is idempotent. A chat agent's grant expiry is a known deadline: when the seat moves to a chat agent, the tenant Durable Object sets its alarm for `expires_at`, and the alarm moves the seat. A deadline set by the write that creates it is the pattern of `SessionTimer`, with no scan.
 
 ### Agent writes
 
@@ -644,7 +660,7 @@ No. A Driver action with a turn token answers `DriverSeatRequired` (P7).
 
 ### What does tumpel keep of a thread?
 
-Ids and times: bindings, the open-question index and each agent's wake cursor. The text stays in recall (P31, P32). The thread text stays in recall (P25, P32).
+Ids and times: bindings, the open-question index and each agent's wake cursor. The text stays in recall (P31, P32).
 
 ## Appendix of terms
 
