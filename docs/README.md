@@ -8,6 +8,7 @@ Design and product docs for Tumpel.
 - [GitHub connections](github-multi-install.md)
 - [Project-management layer: product behaviour](pm-layer-product.md)
 - [Repository picker](repository-picker.md)
+- [Project-management views](pm-layer-ux.md)
 - [Triggers: product review and configuration UX](triggers.md)
 
 ## Guides
