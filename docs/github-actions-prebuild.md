@@ -73,7 +73,7 @@ The reusable workflow runs three jobs:
 
 Every token the run presents must carry a `job_workflow_ref` of the reusable workflow at tag `v2` or at a release tag `v2.x.y`, and an `event_name` of `push` or `workflow_dispatch`; any other is refused `JobTokenMismatch`. A caller that pins a commit SHA is refused too, because its `job_workflow_ref` names no tag.
 
-The build and upload jobs run `/opt/tumpel/prebuild.mjs` from the guest image the prebuild names, and `v2` moves with each change to the reusable workflows. `prebuild.yml` must therefore stay compatible with every guest image still published, not only the newest. Step 16 of the proof runs through `@v2`, so it exercises the copy callers get.
+The build and upload jobs run `/opt/tumpel/prebuild.mjs` from the guest image the prebuild names, and `v2` moves with each change to the reusable workflows. `prebuild.yml` must therefore stay compatible with every guest image still published, not only the newest. The [GitHub Actions step of the proof](006-end-to-end-proof.md#issuer-and-prebuild-steps) runs through `@v2`, so it exercises the copy callers get.
 
 ## Maintaining the reusable workflows
 
